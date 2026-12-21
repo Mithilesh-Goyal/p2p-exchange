@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title) || t("common.app_name") %></title>
+    <title><%= [ content_for(:title).presence, t("common.app_name") ].compact.join(" · ") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="P2P Exchange">
@@ -34,7 +34,7 @@
           <nav class="desktop-nav" aria-label="<%= t("nav.main") %>">
             <%= nav_item t("nav.browse"), exchange_requests_path, :search, active_if: controller_name == "exchange_requests" && action_name.in?(%w[index show]) %>
             <%= nav_item t("nav.my_requests"), mine_exchange_requests_path, :requests, active_if: action_name == "mine" || (controller_name == "exchange_requests" && action_name.in?(%w[new edit create update])) %>
-            <%= nav_item t("nav.offers"), offers_path, :offers, active_if: controller_name.in?(%w[offers messages]) %>
+            <%= nav_item t("nav.offers"), offers_path, :offers, active_if: controller_name.in?(%w[offers messages]), badge: attention_count %>
           </nav>
           <%= render "layouts/language_switch" %>
           <details class="usermenu">
@@ -76,7 +76,7 @@
         <%= nav_item t("nav.browse"), exchange_requests_path, :search, active_if: controller_name == "exchange_requests" && action_name.in?(%w[index show]) %>
         <%= nav_item t("nav.requests"), mine_exchange_requests_path, :requests, active_if: action_name == "mine" %>
         <%= link_to new_exchange_request_path, class: "tab-post", "aria-label": t("nav.post_request") do %><%= icon :plus, size: 24 %><% end %>
-        <%= nav_item t("nav.offers"), offers_path, :offers, active_if: controller_name.in?(%w[offers messages]) %>
+        <%= nav_item t("nav.offers"), offers_path, :offers, active_if: controller_name.in?(%w[offers messages]), badge: attention_count %>
         <%= nav_item t("nav.profile"), profile_path, :user, active_if: controller_name == "profiles" %>
       </nav>
     <% end %>

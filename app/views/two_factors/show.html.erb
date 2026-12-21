@@ -1,8 +1,9 @@
+<% provide(:title, t(".title")) %>
 <div class="page-head"><div><h1><%= t(".title") %></h1><p><%= t(".subtitle") %></p></div></div>
 <div class="form-card">
 <% if current_user.otp_enabled? %>
   <div class="card">
-    <p><span class="badge active"><%= t(".on") %></span> <%= t(".is_on") %> <b><%= current_user.otp_recovery_digests.size %></b>.</p>
+    <p><span class="badge active"><%= t(".enabled") %></span> <%= t(".is_on") %> <b><%= current_user.otp_recovery_digests.size %></b>.</p>
   </div>
   <div class="card">
     <h2><%= t(".new_codes") %></h2>

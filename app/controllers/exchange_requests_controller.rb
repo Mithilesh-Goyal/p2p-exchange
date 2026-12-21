@@ -6,7 +6,10 @@ class ExchangeRequestsController < ApplicationController
   def index
     @exchange_requests = ExchangeRequest.available.includes(user: :profile).where.not(user_id: current_user.id)
     @exchange_requests = @exchange_requests.where(direction: params[:direction]) if ExchangeRequest.directions.key?(params[:direction])
-    @exchange_requests = @exchange_requests.in_city(params[:city]) if params[:city].present?
+    # With no filters chosen yet, start with the person's own city; "Show all cities" clears it.
+    filters_chosen = %i[direction city min max].any? { |key| params.key?(key) }
+    @city = params[:city].presence || (current_user.profile&.city.presence unless filters_chosen)
+    @exchange_requests = @exchange_requests.in_city(@city) if @city.present?
     @exchange_requests = @exchange_requests.where(amount_inr: params[:min].to_i..) if params[:min].present?
     @exchange_requests = @exchange_requests.where(amount_inr: ..params[:max].to_i) if params[:max].present?
     @exchange_requests = @exchange_requests.order(created_at: :desc).limit(50)
@@ -24,6 +27,7 @@ class ExchangeRequestsController < ApplicationController
 
   def new
     @exchange_request = current_user.exchange_requests.new(city: current_user.profile&.city)
+    @exchange_request.direction = params[:direction] if ExchangeRequest.directions.key?(params[:direction])
     authorize @exchange_request, :create?
   end
 

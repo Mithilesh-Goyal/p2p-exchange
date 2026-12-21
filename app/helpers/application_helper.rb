@@ -29,10 +29,24 @@ module ApplicationHelper
   end
 
   # Link with an icon that is highlighted on its own section.
-  def nav_item(label, path, icon_name, active_if: nil)
+  def nav_item(label, path, icon_name, active_if: nil, badge: 0)
     active = active_if.nil? ? current_page?(path) : active_if
     link_to path, class: [ "nav-item", ("active" if active) ].compact.join(" "), "aria-current": (active ? "page" : nil) do
-      safe_join([ icon(icon_name), tag.span(label) ])
+      parts = [ icon(icon_name), tag.span(label) ]
+      parts << tag.span(badge, class: "nav-badge", "aria-label": t("nav.waiting", count: badge)) if badge.positive?
+      safe_join(parts)
+    end
+  end
+
+  # Replies waiting for an answer plus unread chat messages: what needs this person's attention.
+  def attention_count
+    return 0 unless user_signed_in?
+
+    @attention_count ||= begin
+      pending = Offer.pending.joins(:exchange_request).where(exchange_requests: { user_id: current_user.id }).count
+      unread = Message.unread_for(current_user).joins(offer: :exchange_request)
+                      .where("offers.responder_id = :id OR exchange_requests.user_id = :id", id: current_user.id).count
+      pending + unread
     end
   end
 

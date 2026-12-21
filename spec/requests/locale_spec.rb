@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe "Language choice" do
   it "shows English by default" do
     get root_path
-    expect(response.body).to include('<html lang="en">', "Swap cash and transfers with people near you")
+    expect(response.body).to include('<html lang="en">', "Swap cash for online payments with people near you")
   end
 
   it "remembers a Hindi choice and returns to the same page" do
@@ -11,7 +11,7 @@ RSpec.describe "Language choice" do
     expect(response).to redirect_to(about_url)
 
     follow_redirect!
-    expect(response.body).to include('<html lang="hi">', "अपने आसपास के लोगों से नकद और ट्रांसफ़र की अदला-बदली करें")
+    expect(response.body).to include('<html lang="hi">', "अपने आसपास के लोगों से कैश और ऑनलाइन पेमेंट की अदला-बदली करें")
     expect(response.body).to include("English") # the switch now offers the other language
   end
 
@@ -91,7 +91,7 @@ RSpec.describe "Language choice" do
       post exchange_requests_path, params: { exchange_request: { direction: "need_cash", amount_inr: 500, city: "Pune" } }
       expect(response).to redirect_to(edit_profile_path)
       follow_redirect!
-      expect(response.body).to include("अनुरोध पोस्ट करने या जवाब देने से पहले")
+      expect(response.body).to include("पहले अपना नाम, मोबाइल नंबर, शहर और जन्म तिथि जोड़ें")
     end
   end
 end

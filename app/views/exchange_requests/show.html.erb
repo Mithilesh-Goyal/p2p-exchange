@@ -1,4 +1,5 @@
 <% er = @exchange_request %>
+<% provide(:title, rupees(er.amount_inr)) %>
 <%= link_to exchange_requests_path, class: "back-link" do %><%= icon :arrow, size: 16 %><%= t(".back") %><% end %>
 <div class="detail">
   <section class="card">
@@ -14,6 +15,13 @@
       <div><%= icon :clock %><span><%= t(".expires_in_html", time: distance_of_time_in_words(Time.current, er.expires_at)) %></span></div>
     </div>
     <% if er.note.present? %><p class="req-note"><%= er.note %></p><% end %>
+    <% if er.user_id != current_user.id %>
+      <div class="means">
+        <h3><%= icon :offers, size: 18 %><%= t(".means_title") %></h3>
+        <p><%= t(er.need_cash? ? ".means_cash" : ".means_transfer", amount: rupees(er.amount_inr)) %></p>
+        <p class="muted small"><%= t(".means_note") %></p>
+      </div>
+    <% end %>
   </section>
 
   <aside class="card">

@@ -15,6 +15,24 @@
     </div>
   <% end %>
 
+  <% if @ready %>
+    <div class="section-title"><h2><%= t(".start_title") %></h2></div>
+    <div class="actions-grid">
+      <%= link_to new_exchange_request_path(direction: "need_cash"), class: "action-card" do %>
+        <span class="action-icon cash"><%= icon :cash, size: 24 %></span>
+        <b><%= t(".need_cash_title") %></b><span><%= t(".need_cash_text") %></span>
+      <% end %>
+      <%= link_to new_exchange_request_path(direction: "need_transfer"), class: "action-card" do %>
+        <span class="action-icon transfer"><%= icon :phone, size: 24 %></span>
+        <b><%= t(".need_transfer_title") %></b><span><%= t(".need_transfer_text") %></span>
+      <% end %>
+      <%= link_to exchange_requests_path, class: "action-card" do %>
+        <span class="action-icon help"><%= icon :users, size: 24 %></span>
+        <b><%= t(".help_title") %></b><span><%= t(".help_text") %></span>
+      <% end %>
+    </div>
+  <% end %>
+
   <div class="stats">
     <%= link_to mine_exchange_requests_path, class: "card stat" do %>
       <b><%= @my_open_requests %></b><span><%= t(".open_requests") %></span>

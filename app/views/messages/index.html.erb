@@ -1,4 +1,5 @@
 <%= turbo_stream_from @offer %>
+<% provide(:title, t(".chat_with", name: @other.profile&.full_name.presence || t(".your_match"))) %>
 <%= link_to offers_path, class: "back-link" do %><%= icon :arrow, size: 16 %><%= t(".back") %><% end %>
 <div class="chat-head">
   <span class="avatar"><%= initials_for(@other) %></span>

@@ -1,5 +1,6 @@
-<div class="page-head"><div><h1><%= t(".title") %></h1></div></div>
+<% provide(:title, t(".title")) %>
+<div class="page-head"><div><h1><%= t(".title") %></h1><p><%= t(".subtitle") %></p></div></div>
 <div class="card form-card">
-  <div class="safety"><%= icon :shield, size: 18 %><span><%= t(".safety") %></span></div>
   <%= render "form", exchange_request: @exchange_request %>
+  <div class="safety"><%= icon :shield, size: 18 %><span><%= t(".safety") %></span></div>
 </div>

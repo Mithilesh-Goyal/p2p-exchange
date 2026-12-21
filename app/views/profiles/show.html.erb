@@ -1,3 +1,4 @@
+<% provide(:title, t(".title")) %>
 <div class="profile-head">
   <span class="avatar lg"><%= initials_for(current_user) %></span>
   <div><h1><%= @profile.full_name.presence || t(".title") %></h1><span class="muted"><%= current_user.email %></span></div>

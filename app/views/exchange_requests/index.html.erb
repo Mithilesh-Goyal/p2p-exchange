@@ -1,3 +1,4 @@
+<% provide(:title, t(".title")) %>
 <div class="page-head">
   <div>
     <h1><%= t(".title") %></h1>
@@ -9,10 +10,14 @@
 <%= form_with url: exchange_requests_path, method: :get, class: "card filters" do %>
   <div><%= label_tag :direction, t(".type") %>
     <%= select_tag :direction, options_for_select([[t(".need_cash_option"), "need_cash"], [t(".need_transfer_option"), "need_transfer"]], params[:direction]), include_blank: t(".any") %></div>
-  <div><%= label_tag :city, t(".city") %><%= text_field_tag :city, params[:city], placeholder: t(".any_city") %></div>
+  <div><%= label_tag :city, t(".city") %><%= text_field_tag :city, @city, placeholder: t(".any_city") %></div>
   <div><%= label_tag :min, t(".min") %><%= number_field_tag :min, params[:min], placeholder: "0", min: 0 %></div>
   <div><%= label_tag :max, t(".max") %><%= number_field_tag :max, params[:max], placeholder: t(".any"), min: 0 %></div>
   <div><%= submit_tag t(".filter") %></div>
+<% end %>
+
+<% if @city.present? && !params.key?(:city) %>
+  <p class="scope-note"><%= icon :pin, size: 16 %><span><%= t(".showing_city", city: @city) %> <%= link_to t(".all_cities"), exchange_requests_path(city: "") %></span></p>
 <% end %>
 
 <% if @exchange_requests.empty? %>

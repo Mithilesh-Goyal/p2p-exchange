@@ -1,3 +1,4 @@
+<% provide(:title, t(".title")) %>
 <div class="page-head">
   <div><h1><%= t(".title") %></h1><p><%= t(".subtitle") %></p></div>
   <%= link_to new_exchange_request_path, class: "btn" do %><%= icon :plus %><%= t("nav.post_request") %><% end %>
