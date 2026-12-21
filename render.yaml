@@ -1,10 +1,7 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
-# Creates a Docker web service plus a PostgreSQL database and wires them together.
-databases:
-  - name: p2p-exchange-db
-    databaseName: p2p_exchange
-    user: p2p_exchange
-    plan: free # free databases are time-limited and have no backups; do not keep real data here
+# Creates a Docker web service. The PostgreSQL database is external (see below).
+# The database is an external free PostgreSQL (e.g. Neon), because Render allows only one free
+# database per workspace. Set DATABASE_URL in the dashboard; see README "Deploying to Render".
 
 services:
   - type: web
@@ -14,9 +11,7 @@ services:
     healthCheckPath: /up
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: p2p-exchange-db
-          property: connectionString
+        sync: false # paste the external Postgres connection string in the dashboard
       - key: SECRET_KEY_BASE
         generateValue: true
       - key: ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY
