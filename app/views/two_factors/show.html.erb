@@ -1,0 +1,42 @@
+<h1>Two-factor authentication</h1>
+<% if current_user.otp_enabled? %>
+  <div class="card">
+    <p><span class="badge active">On</span> You will be asked for a code from your authenticator app every time you sign in.
+       Unused recovery codes: <b><%= current_user.otp_recovery_digests.size %></b>.</p>
+  </div>
+  <div class="card">
+    <h2>New recovery codes</h2>
+    <p class="muted">This replaces all your old codes.</p>
+    <%= form_with url: recovery_codes_two_factor_path, method: :post do %>
+      <%= label_tag :current_password, "Password" %>
+      <%= password_field_tag :current_password, nil, autocomplete: "current-password", required: true %>
+      <div><%= submit_tag "Generate new codes", class: "secondary" %></div>
+    <% end %>
+  </div>
+  <div class="card">
+    <h2>Turn off</h2>
+    <%= form_with url: two_factor_path, method: :delete do %>
+      <%= label_tag :current_password, "Password" %>
+      <%= password_field_tag :current_password, nil, autocomplete: "current-password", required: true %>
+      <%= label_tag :code, "Code from your app" %>
+      <%= text_field_tag :code, nil, autocomplete: "one-time-code", inputmode: "numeric", required: true %>
+      <div><%= submit_tag "Turn off two-factor", class: "danger" %></div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="card">
+    <p>Protect your account with a second step at sign-in.</p>
+    <ol>
+      <li>Install an authenticator app (Google Authenticator, Authy, 1Password, ...).</li>
+      <li>Scan this QR code, or type the key by hand.</li>
+      <li>Enter the 6-digit code it shows.</li>
+    </ol>
+    <div style="max-width:220px"><%= image_tag "data:image/svg+xml;base64,#{Base64.strict_encode64(@qr_svg)}", alt: "QR code for your authenticator app", width: 220, height: 220 %></div>
+    <p>Key: <code><%= @secret %></code></p>
+    <%= form_with url: two_factor_path, method: :post do %>
+      <%= label_tag :code, "6-digit code" %>
+      <%= text_field_tag :code, nil, autocomplete: "one-time-code", inputmode: "numeric", required: true %>
+      <div><%= submit_tag "Turn on two-factor" %></div>
+    <% end %>
+  </div>
+<% end %>

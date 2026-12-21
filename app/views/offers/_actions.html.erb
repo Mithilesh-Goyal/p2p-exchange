@@ -1,0 +1,9 @@
+<% if policy(offer).chat? %>
+  <% unread = offer.messages.unread_for(current_user).count %>
+  <%= link_to offer_messages_path(offer), class: "btn secondary" do %>Chat<% if unread.positive? %><span class="unread"><%= unread %></span><% end %><% end %>
+<% end %>
+<% if policy(offer).complete? %>
+  <%= button_to "We completed the exchange", complete_offer_path(offer), method: :patch, class: "small-btn" %>
+<% elsif offer.accepted? && offer.done_by?(current_user) %>
+  <p class="muted">You confirmed. Waiting for the other person.</p>
+<% end %>

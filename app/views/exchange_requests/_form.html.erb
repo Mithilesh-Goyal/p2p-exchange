@@ -1,0 +1,19 @@
+<% if exchange_request.errors.any? %>
+  <div class="errors"><ul><% exchange_request.errors.full_messages.each do |m| %><li><%= m %></li><% end %></ul></div>
+<% end %>
+<%= form_with model: exchange_request do |f| %>
+  <label>What do you need?</label>
+  <label><%= f.radio_button :direction, :need_cash %> I need cash (I will send an online transfer)</label>
+  <label><%= f.radio_button :direction, :need_transfer %> I need money in my bank account (I will give cash)</label>
+
+  <%= f.label :amount_inr, "Amount in ₹ (#{ExchangeRequest::MIN_AMOUNT_INR}–#{number_with_delimiter(ExchangeRequest::MAX_AMOUNT_INR)})" %>
+  <%= f.number_field :amount_inr, min: ExchangeRequest::MIN_AMOUNT_INR, max: ExchangeRequest::MAX_AMOUNT_INR, step: 1, required: true %>
+
+  <%= f.label :city %>
+  <%= f.text_field :city, required: true %>
+  <%= f.label :area, "Area or landmark (optional, public)" %>
+  <%= f.text_field :area %>
+  <%= f.label :note, "Note (optional, max 300 characters)" %>
+  <%= f.text_area :note, rows: 3, maxlength: 300, style: "width:100%;max-width:420px" %>
+  <div><%= f.submit %> <%= link_to "Cancel", exchange_requests_path, class: "btn secondary" %></div>
+<% end %>

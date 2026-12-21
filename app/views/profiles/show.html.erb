@@ -1,0 +1,10 @@
+<h1>My profile</h1>
+<div class="card">
+  <p><b>Name:</b> <%= @profile.full_name.presence || "Not set" %></p>
+  <p><b>Email:</b> <%= current_user.email %></p>
+  <p><b>Mobile:</b> <%= current_user.phone.presence || "Not set" %></p>
+  <p><b>City:</b> <%= @profile.city.presence || "Not set" %></p>
+  <p><b>Language:</b> <%= { "en" => "English", "hi" => "Hindi" }[@profile.preferred_language] || "Not set" %></p>
+  <p><b>Date of birth:</b> <%= @profile.date_of_birth&.to_fs(:long) || "Not set" %></p>
+  <%= link_to "Edit profile", edit_profile_path, class: "btn" %>
+</div>

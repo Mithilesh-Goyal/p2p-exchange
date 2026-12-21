@@ -1,0 +1,21 @@
+<%= turbo_stream_from @offer %>
+<h1>Chat with <%= @other.profile&.full_name.presence || "your match" %></h1>
+<p><%= link_to "← Offers", offers_path %> · ₹<%= number_with_delimiter(@offer.exchange_request.amount_inr) %> · <%= @offer.exchange_request.city %></p>
+<%= render "offers/contact", offer: @offer, other: @other %>
+<p class="flash">Keep it about the meeting: where, when, how much. Meet in a public place. Check your own banking app before handing over cash. Never share OTPs, PINs or passwords.</p>
+
+<div class="card chat" data-controller="chat" data-chat-user-id-value="<%= current_user.id %>">
+  <div id="messages_offer_<%= @offer.id %>" class="chat-log" data-chat-target="log">
+    <%= render partial: "messages/message", collection: @messages, as: :message %>
+  </div>
+  <% if policy(@offer).send_message? %>
+    <%= form_with url: offer_messages_path(@offer), scope: :message, class: "chat-form",
+          data: { action: "turbo:submit-end->chat#reset" } do |f| %>
+      <%= f.text_field :body, maxlength: Message::MAX_LENGTH, autocomplete: "off", autofocus: true, required: true,
+            placeholder: "Write a message", data: { chat_target: "input" } %>
+      <%= f.submit "Send" %>
+    <% end %>
+  <% else %>
+    <p class="muted">This chat is closed. You can still read the history.</p>
+  <% end %>
+</div>
