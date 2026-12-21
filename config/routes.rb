@@ -35,5 +35,8 @@ Rails.application.routes.draw do
 
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # Installable web app (PWA). The service worker route stays off: no offline caching of personal data.
+  get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
+
   root "home#index"
 end
