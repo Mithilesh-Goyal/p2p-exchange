@@ -25,6 +25,6 @@ class ProfilesController < ApplicationController
   end
 
   def profile_params
-    params.expect(profile: %i[full_name city preferred_language date_of_birth])
+    params.expect(profile: [ :full_name, :city, :date_of_birth, { languages: [] } ])
   end
 end

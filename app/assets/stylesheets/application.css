@@ -317,3 +317,17 @@ a.card.stat:hover { border-color: color-mix(in srgb, var(--brand) 40%, var(--lin
 .auth-narrow { max-width: 460px; }
 .filters input, .filters select { height: 44px; }
 .filters > div { display: flex; flex-direction: column; }
+
+/* Multi-select language chips */
+.languages { border: 0; padding: 0; margin: 18px 0 0; }
+.languages legend { font-weight: 600; font-size: .95rem; padding: 0; margin-bottom: 2px; }
+.languages .hint { margin: 0 0 10px; }
+.chip-select { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-option { display: inline-block; margin: 0; cursor: pointer; }
+.chip-option input { position: absolute; opacity: 0; pointer-events: none; }
+.chip-option span { display: inline-block; padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+                    font-weight: 600; font-size: .9rem; color: var(--muted); transition: background .15s, border-color .15s, color .15s; }
+.chip-option:hover span { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+.chip-option input:checked + span { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+.chip-option input:checked + span::before { content: "✓ "; }
+.chip-option input:focus-visible + span { outline: 3px solid color-mix(in srgb, var(--brand) 55%, transparent); outline-offset: 2px; }

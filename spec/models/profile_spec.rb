@@ -13,8 +13,15 @@ RSpec.describe Profile do
     expect(profile).to be_valid
   end
 
-  it "restricts languages to English and Hindi" do
-    profile.preferred_language = "fr"
+  it "accepts several known languages and ignores blanks and repeats" do
+    profile.languages = [ "", "hi", "en", "hi", "mr" ]
+    expect(profile).to be_valid
+    expect(profile.languages).to eq(%w[hi en mr])
+    expect(profile.language_names).to eq(%w[Hindi English Marathi])
+  end
+
+  it "rejects a language that is not on the list" do
+    profile.languages = [ "en", "xx" ]
     expect(profile).not_to be_valid
   end
 end

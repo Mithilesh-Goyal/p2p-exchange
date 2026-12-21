@@ -13,7 +13,7 @@ if Rails.env.development?
       u.confirmed_at = Time.current
     end
     user.update!(phone: phone, status: :active)
-    user.profile.update!(full_name: name, city: city, preferred_language: "en", date_of_birth: Date.new(1990, 1, 1))
+    user.profile.update!(full_name: name, city: city, languages: %w[en hi], date_of_birth: Date.new(1990, 1, 1))
     [ email, user ]
   end
 

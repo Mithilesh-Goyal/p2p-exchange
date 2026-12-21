@@ -3,6 +3,6 @@ FactoryBot.define do
     user
     full_name { "Asha Verma" }
     city { "Pune" }
-    preferred_language { "en" }
+    languages { [ "en" ] }
   end
 end

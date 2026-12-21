@@ -10,10 +10,18 @@
     <%= label_tag :phone, "Mobile number (+91…)" %>
     <%= telephone_field_tag :phone, params[:phone] || current_user.phone, placeholder: "+919876543210" %>
 
-    <div class="field-row">
-      <div><%= f.label :city, "City" %><%= f.text_field :city %></div>
-      <div><%= f.label :preferred_language, "Language" %><%= f.select :preferred_language, [["English", "en"], ["Hindi", "hi"]], include_blank: true %></div>
-    </div>
+    <%= f.label :city, "City" %>
+    <%= f.text_field :city %>
+
+    <fieldset class="languages">
+      <legend>Languages you speak</legend>
+      <p class="hint">Pick as many as you like. People you trade with can see them.</p>
+      <div class="chip-select">
+        <%= f.collection_check_boxes :languages, Profile::LANGUAGES, :first, :last do |b| %>
+          <label class="chip-option"><%= b.check_box %><span><%= b.text %></span></label>
+        <% end %>
+      </div>
+    </fieldset>
 
     <%= f.label :date_of_birth, "Date of birth (must be 18+)" %>
     <%= f.date_field :date_of_birth %>

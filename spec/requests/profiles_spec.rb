@@ -12,10 +12,11 @@ RSpec.describe "Profiles" do
 
   it "updates profile and phone" do
     patch profile_path, params: { phone: "+919876543210",
-                                  profile: { full_name: "Ravi Kumar", city: "Pune", preferred_language: "hi", date_of_birth: "1990-01-01" } }
+                                  profile: { full_name: "Ravi Kumar", city: "Pune", languages: [ "", "hi", "en" ], date_of_birth: "1990-01-01" } }
     expect(response).to redirect_to(profile_path)
     expect(user.reload.phone).to eq("+919876543210")
     expect(user.profile.full_name).to eq("Ravi Kumar")
+    expect(user.profile.reload.languages).to eq(%w[hi en])
   end
 
   it "rejects under-18 birth dates" do
