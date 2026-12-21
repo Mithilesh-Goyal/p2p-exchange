@@ -1,0 +1,29 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Creates a Docker web service. The PostgreSQL database is external (see below).
+# The database is an external free PostgreSQL (e.g. Neon), because Render allows only one free
+# database per workspace. Set DATABASE_URL in the dashboard; see README "Deploying to Render".
+
+services:
+  - type: web
+    name: p2p-exchange
+    runtime: docker
+    plan: free
+    region: singapore # keep in the same region as the Neon database
+    healthCheckPath: /up
+    envVars:
+      - key: DATABASE_URL
+        sync: false # paste the external Postgres connection string in the dashboard
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY
+        generateValue: true
+      - key: ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY
+        generateValue: true
+      - key: ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT
+        generateValue: true
+      - key: RAILS_LOG_LEVEL
+        value: info
+      # Accounts need email confirmation. Render's free web services block SMTP, so use Brevo's HTTPS API.
+      # Add BREVO_API_KEY and MAILER_SENDER in the Render dashboard (Environment tab).
+      - key: MAIL_DELIVERY
+        value: brevo
