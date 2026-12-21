@@ -1,0 +1,14 @@
+#!/bin/bash
+# Run any Rails command on Ruby 4.0.10, ignoring rbenv/Ruby 2.6 variables from the shell.
+#   bin/local server     -> starts the app on http://localhost:3000
+#   bin/local console | bin/local rspec | bin/local db:migrate ...
+unset RUBYLIB RBENV_VERSION RUBY_HOME LD_LIBRARY_PATH GEM_HOME GEM_PATH
+PATH=$(echo "$PATH" | tr ':' '\n' | grep -vE 'rbenv|nh_backend' | paste -sd:)
+export PATH
+source "$HOME/.rvm/scripts/rvm"
+rvm use ruby-4.0.10 >/dev/null 2>&1
+cd "$(dirname "$0")/.." || exit 1
+case "$1" in
+  rspec) shift; exec bundle exec rspec "$@" ;;
+  *)     exec bin/rails "$@" ;;
+esac

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "P2P Exchange" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="P2p Exchange">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container bar">
+        <%= link_to "P2P Exchange", root_path, class: "brand" %>
+        <nav>
+          <% if user_signed_in? %>
+            <%= link_to "Browse", exchange_requests_path %>
+            <%= link_to "My requests", mine_exchange_requests_path %>
+            <%= link_to "Offers", offers_path %>
+            <%= link_to "My profile", profile_path %>
+            <%= link_to "Admin", admin_root_path if current_user.admin? || current_user.moderator? %>
+            <%= link_to "Security", two_factor_path %>
+            <%= link_to "Account", edit_user_registration_path %>
+            <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "link-button" %>
+          <% else %>
+            <%= link_to "Sign in", new_user_session_path %>
+            <%= link_to "Create account", new_user_registration_path, class: "btn" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+    <main class="container">
+      <% flash.each do |type, message| %>
+        <p class="flash flash-<%= type %>"><%= message %></p>
+      <% end %>
+      <%= yield %>
+    </main>
+    <footer class="container muted small">
+      We only connect people. We never hold, process or verify money.
+    </footer>
+  </body>
+</html>
