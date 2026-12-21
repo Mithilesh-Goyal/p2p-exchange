@@ -1,0 +1,22 @@
+<h1>Admin</h1>
+<div class="stats">
+  <div class="card stat"><b><%= @user_count %></b>Users</div>
+  <div class="card stat"><b><%= @suspended_count %></b>Suspended or banned</div>
+</div>
+<p><%= link_to "Manage users", admin_users_path, class: "btn" %></p>
+<h2>Recent audit entries</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>When</th><th>Record</th><th>Action</th><th>By</th></tr></thead>
+    <tbody>
+      <% @recent_audits.each do |a| %>
+        <tr>
+          <td><%= a.created_at.to_fs(:short) %></td>
+          <td><%= a.auditable_type %> #<%= a.auditable_id %></td>
+          <td><%= a.action %></td>
+          <td><%= a.user&.email || "system" %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,24 @@
+<h1>Edit profile</h1>
+<div class="card">
+  <% if @profile.errors.any? %>
+    <div class="errors"><ul><% @profile.errors.full_messages.each do |m| %><li><%= m %></li><% end %></ul></div>
+  <% end %>
+  <%= form_with model: @profile, url: profile_path, method: :patch do |f| %>
+    <%= f.label :full_name, "Full name" %>
+    <%= f.text_field :full_name %>
+
+    <%= label_tag :phone, "Mobile number (+91…)" %>
+    <%= telephone_field_tag :phone, params[:phone] || current_user.phone, placeholder: "+919876543210" %>
+
+    <%= f.label :city, "City" %>
+    <%= f.text_field :city %>
+
+    <%= f.label :preferred_language, "Language" %>
+    <%= f.select :preferred_language, [["English", "en"], ["Hindi", "hi"]], include_blank: true %>
+
+    <%= f.label :date_of_birth, "Date of birth (must be 18+)" %>
+    <%= f.date_field :date_of_birth %>
+
+    <div><%= f.submit "Save" %> <%= link_to "Cancel", profile_path, class: "btn secondary" %></div>
+  <% end %>
+</div>

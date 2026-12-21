@@ -1,0 +1,33 @@
+<h1>Offers</h1>
+<h2>Received</h2>
+<% if @received.empty? %><div class="card"><p class="muted">No offers on your requests yet.</p></div><% end %>
+<% @received.each do |o| %>
+  <div class="card">
+    <p><span class="badge <%= o.status %>"><%= o.status.humanize %></span>
+       <b><%= o.responder.profile&.full_name.presence || "A member" %></b> offered to help with your ₹<%= number_with_delimiter(o.exchange_request.amount_inr) %> request.</p>
+    <% if o.message.present? %><p>“<%= o.message %>”</p><% end %>
+    <% if o.accepted? || o.completed? %><%= render "contact", offer: o, other: o.responder %><% end %>
+    <% if policy(o).accept? %>
+      <div class="row-actions">
+        <%= button_to "Accept", accept_offer_path(o), method: :patch, class: "small-btn" %>
+        <%= button_to "Decline", decline_offer_path(o), method: :patch, class: "small-btn secondary" %>
+      </div>
+    <% end %>
+    <%= render "actions", offer: o %>
+  </div>
+<% end %>
+
+<h2>Sent</h2>
+<% if @sent.empty? %><div class="card"><p class="muted">You have not sent any offers. <%= link_to "Browse requests", exchange_requests_path %>.</p></div><% end %>
+<% @sent.each do |o| %>
+  <div class="card">
+    <p><span class="badge <%= o.status %>"><%= o.status.humanize %></span>
+       Your offer on <%= link_to "₹#{number_with_delimiter(o.exchange_request.amount_inr)} · #{o.exchange_request.city}", exchange_request_path(o.exchange_request) %></p>
+    <% if o.accepted? || o.completed? %><%= render "contact", offer: o, other: o.requester %><% end %>
+    <% if policy(o).withdraw? %>
+      <%= button_to "Withdraw", withdraw_offer_path(o), method: :patch, class: "small-btn secondary",
+            form: { data: { turbo_confirm: "Withdraw this offer?" } } %>
+    <% end %>
+    <%= render "actions", offer: o %>
+  </div>
+<% end %>

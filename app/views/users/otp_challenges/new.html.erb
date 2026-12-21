@@ -1,0 +1,9 @@
+<h1>Two-factor check</h1>
+<div class="card">
+  <p>Enter the 6-digit code from your authenticator app, or one of your recovery codes.</p>
+  <%= form_with url: otp_challenge_path, method: :post do %>
+    <%= label_tag :code, "Code" %>
+    <%= text_field_tag :code, nil, autocomplete: "one-time-code", inputmode: "text", autofocus: true, required: true %>
+    <div><%= submit_tag "Verify" %> <%= link_to "Start over", new_user_session_path, class: "btn secondary" %></div>
+  <% end %>
+</div>

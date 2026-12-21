@@ -1,0 +1,14 @@
+<h1>My requests</h1>
+<%= link_to "Post a request", new_exchange_request_path, class: "btn" %>
+<% if @exchange_requests.empty? %><div class="card"><p class="muted">You have not posted anything yet.</p></div><% end %>
+<% @exchange_requests.each do |er| %>
+  <div class="card">
+    <p><span class="badge <%= er.status %>"><%= er.status.humanize %></span> <b>₹<%= number_with_delimiter(er.amount_inr) %></b> · <%= er.city %></p>
+    <p class="muted"><%= er.description %>. <%= pluralize(er.offers.count, "offer") %>.</p>
+    <%= link_to "Open", exchange_request_path(er), class: "btn secondary" %>
+    <% if policy(er).cancel? %>
+      <%= button_to "Cancel", cancel_exchange_request_path(er), method: :patch, class: "danger small-btn",
+            form: { data: { turbo_confirm: "Cancel this request?" } } %>
+    <% end %>
+  </div>
+<% end %>

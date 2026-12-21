@@ -1,0 +1,8 @@
+<div class="card">
+  <p><span class="badge <%= er.need_cash? ? 'active' : 'suspended' %>"><%= er.need_cash? ? "Needs cash" : "Needs transfer" %></span>
+     <b>₹<%= number_with_delimiter(er.amount_inr) %></b> · <%= [er.area.presence, er.city].compact.join(", ") %></p>
+  <p class="muted"><%= er.description %>.</p>
+  <% if er.note.present? %><p><%= er.note %></p><% end %>
+  <p class="muted small-line">Posted by <%= er.user.profile&.full_name.to_s.split.first.presence || "a member" %> · <%= time_ago_in_words(er.created_at) %> ago · expires in <%= distance_of_time_in_words(Time.current, er.expires_at) %></p>
+  <%= link_to local_assigns[:cta] || "View", exchange_request_path(er), class: "btn secondary" %>
+</div>

@@ -1,0 +1,28 @@
+<% er = @exchange_request %>
+<h1>₹<%= number_with_delimiter(er.amount_inr) %> · <%= er.need_cash? ? "needs cash" : "needs a transfer" %></h1>
+<div class="card">
+  <p><span class="badge <%= er.status %>"><%= er.status.humanize %></span> <%= [er.area.presence, er.city].compact.join(", ") %></p>
+  <p><%= er.description %>.</p>
+  <% if er.note.present? %><p><%= er.note %></p><% end %>
+  <p class="muted">Posted by <%= er.user.profile&.full_name.to_s.split.first.presence || "a member" %> · expires in <%= distance_of_time_in_words(Time.current, er.expires_at) %></p>
+
+  <% if er.user_id == current_user.id %>
+    <%= link_to "Edit", edit_exchange_request_path(er), class: "btn secondary" if policy(er).update? %>
+    <%= link_to "See offers", offers_path, class: "btn secondary" %>
+  <% elsif @existing_offer %>
+    <p>You sent an offer (<%= @existing_offer.status %>). <%= link_to "See offers", offers_path %></p>
+  <% elsif er.available? %>
+    <%= form_with url: exchange_request_offers_path(er), scope: :offer do |f| %>
+      <%= f.label :message, "Message (optional)" %>
+      <%= f.text_area :message, rows: 2, maxlength: 300, style: "width:100%;max-width:420px", placeholder: "When and where can you meet?" %>
+      <div><%= f.submit "Send offer to help" %></div>
+    <% end %>
+  <% else %>
+    <p class="muted">This request is no longer open.</p>
+  <% end %>
+</div>
+<% if @matches&.any? %>
+  <h2>Possible matches nearby</h2>
+  <p class="muted">Opposite need, same city, similar amount.</p>
+  <% @matches.each do |m| %><%= render "card", er: m %><% end %>
+<% end %>
