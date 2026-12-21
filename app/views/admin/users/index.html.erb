@@ -1,6 +1,6 @@
-<h1>Users</h1>
-<p><%= link_to "← Dashboard", admin_root_path %></p>
-<%= form_with url: admin_users_path, method: :get do %>
+<%= link_to admin_root_path, class: "back-link" do %><%= icon :arrow, size: 16 %>Dashboard<% end %>
+<div class="page-head"><div><h1>Users</h1></div></div>
+<%= form_with url: admin_users_path, method: :get, class: "toolbar" do %>
   <%= search_field_tag :q, params[:q], placeholder: "Search by email" %>
   <%= select_tag :status, options_for_select(User.statuses.keys, params[:status]), include_blank: "All statuses" %>
   <%= submit_tag "Filter" %>
@@ -13,7 +13,7 @@
         <tr>
           <td><%= u.email %></td>
           <td><%= u.profile&.full_name %></td>
-          <td><%= u.role %></td>
+          <td><span class="chip"><%= u.role %></span></td>
           <td><span class="badge <%= u.status %>"><%= u.status %></span></td>
           <td><%= u.created_at.to_date.to_fs(:long) %></td>
           <td class="row-actions">

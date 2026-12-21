@@ -1,33 +1,51 @@
-<h1>Offers</h1>
-<h2>Received</h2>
-<% if @received.empty? %><div class="card"><p class="muted">No offers on your requests yet.</p></div><% end %>
+<div class="page-head"><div><h1>Offers</h1><p>Offers people made on your requests, and the offers you sent.</p></div></div>
+
+<div class="section-title"><h2>Received <span class="muted">(<%= @received.size %>)</span></h2></div>
+<% if @received.empty? %>
+  <div class="empty"><%= icon :offers, size: 32 %><p>No offers on your requests yet.</p></div>
+<% end %>
+<div class="grid grid-2">
 <% @received.each do |o| %>
-  <div class="card">
-    <p><span class="badge <%= o.status %>"><%= o.status.humanize %></span>
-       <b><%= o.responder.profile&.full_name.presence || "A member" %></b> offered to help with your ₹<%= number_with_delimiter(o.exchange_request.amount_inr) %> request.</p>
-    <% if o.message.present? %><p>“<%= o.message %>”</p><% end %>
+  <article class="card offer-card">
+    <div class="offer-head">
+      <span class="avatar"><%= initials_for(o.responder) %></span>
+      <div class="grow"><b><%= o.responder.profile&.full_name.presence || "A member" %></b><br>
+        <span class="muted small">offered to help with your <%= rupees(o.exchange_request.amount_inr) %> request</span></div>
+      <span class="badge <%= o.status %>"><%= o.status.humanize %></span>
+    </div>
+    <% if o.message.present? %><p class="quote">“<%= o.message %>”</p><% end %>
     <% if o.accepted? || o.completed? %><%= render "contact", offer: o, other: o.responder %><% end %>
-    <% if policy(o).accept? %>
-      <div class="row-actions">
+    <div class="actions-row">
+      <% if policy(o).accept? %>
         <%= button_to "Accept", accept_offer_path(o), method: :patch, class: "small-btn" %>
         <%= button_to "Decline", decline_offer_path(o), method: :patch, class: "small-btn secondary" %>
-      </div>
-    <% end %>
-    <%= render "actions", offer: o %>
-  </div>
+      <% end %>
+      <%= render "actions", offer: o %>
+    </div>
+  </article>
 <% end %>
+</div>
 
-<h2>Sent</h2>
-<% if @sent.empty? %><div class="card"><p class="muted">You have not sent any offers. <%= link_to "Browse requests", exchange_requests_path %>.</p></div><% end %>
-<% @sent.each do |o| %>
-  <div class="card">
-    <p><span class="badge <%= o.status %>"><%= o.status.humanize %></span>
-       Your offer on <%= link_to "₹#{number_with_delimiter(o.exchange_request.amount_inr)} · #{o.exchange_request.city}", exchange_request_path(o.exchange_request) %></p>
-    <% if o.accepted? || o.completed? %><%= render "contact", offer: o, other: o.requester %><% end %>
-    <% if policy(o).withdraw? %>
-      <%= button_to "Withdraw", withdraw_offer_path(o), method: :patch, class: "small-btn secondary",
-            form: { data: { turbo_confirm: "Withdraw this offer?" } } %>
-    <% end %>
-    <%= render "actions", offer: o %>
-  </div>
+<div class="section-title"><h2>Sent <span class="muted">(<%= @sent.size %>)</span></h2></div>
+<% if @sent.empty? %>
+  <div class="empty"><%= icon :send, size: 32 %><p>You have not sent any offers.</p><%= link_to "Browse requests", exchange_requests_path, class: "btn btn-sm" %></div>
 <% end %>
+<div class="grid grid-2">
+<% @sent.each do |o| %>
+  <article class="card offer-card">
+    <div class="offer-head">
+      <span class="avatar"><%= initials_for(o.requester) %></span>
+      <div class="grow">Your offer on<br><%= link_to "#{rupees(o.exchange_request.amount_inr)} · #{o.exchange_request.city}", exchange_request_path(o.exchange_request), class: "strong-link" %></div>
+      <span class="badge <%= o.status %>"><%= o.status.humanize %></span>
+    </div>
+    <% if o.accepted? || o.completed? %><%= render "contact", offer: o, other: o.requester %><% end %>
+    <div class="actions-row">
+      <% if policy(o).withdraw? %>
+        <%= button_to "Withdraw", withdraw_offer_path(o), method: :patch, class: "small-btn secondary",
+              form: { data: { turbo_confirm: "Withdraw this offer?" } } %>
+      <% end %>
+      <%= render "actions", offer: o %>
+    </div>
+  </article>
+<% end %>
+</div>

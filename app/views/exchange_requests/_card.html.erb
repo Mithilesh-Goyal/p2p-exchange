@@ -1,8 +1,13 @@
-<div class="card">
-  <p><span class="badge <%= er.need_cash? ? 'active' : 'suspended' %>"><%= er.need_cash? ? "Needs cash" : "Needs transfer" %></span>
-     <b>₹<%= number_with_delimiter(er.amount_inr) %></b> · <%= [er.area.presence, er.city].compact.join(", ") %></p>
-  <p class="muted"><%= er.description %>.</p>
-  <% if er.note.present? %><p><%= er.note %></p><% end %>
-  <p class="muted small-line">Posted by <%= er.user.profile&.full_name.to_s.split.first.presence || "a member" %> · <%= time_ago_in_words(er.created_at) %> ago · expires in <%= distance_of_time_in_words(Time.current, er.expires_at) %></p>
-  <%= link_to local_assigns[:cta] || "View", exchange_request_path(er), class: "btn secondary" %>
-</div>
+<article class="req-card">
+  <div class="req-top">
+    <span class="chip <%= er.need_cash? ? 'chip-cash' : 'chip-transfer' %>"><%= icon(er.need_cash? ? :cash : :phone, size: 14) %><%= er.need_cash? ? "Needs cash" : "Needs transfer" %></span>
+    <span class="req-amount"><%= rupees(er.amount_inr) %></span>
+  </div>
+  <p class="req-place"><%= icon :pin, size: 16 %><%= [er.area.presence, er.city].compact.join(", ") %></p>
+  <p class="req-desc"><%= er.description %>.</p>
+  <% if er.note.present? %><p class="req-note"><%= er.note %></p><% end %>
+  <div class="req-foot">
+    <span class="req-meta"><%= first_name_of(er.user) %> · <%= time_ago_in_words(er.created_at) %> ago · expires in <%= distance_of_time_in_words(Time.current, er.expires_at) %></span>
+    <%= link_to local_assigns[:cta] || "View", exchange_request_path(er), class: "btn btn-sm secondary" %>
+  </div>
+</article>

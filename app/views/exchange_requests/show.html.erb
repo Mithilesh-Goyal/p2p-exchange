@@ -1,28 +1,47 @@
 <% er = @exchange_request %>
-<h1>₹<%= number_with_delimiter(er.amount_inr) %> · <%= er.need_cash? ? "needs cash" : "needs a transfer" %></h1>
-<div class="card">
-  <p><span class="badge <%= er.status %>"><%= er.status.humanize %></span> <%= [er.area.presence, er.city].compact.join(", ") %></p>
-  <p><%= er.description %>.</p>
-  <% if er.note.present? %><p><%= er.note %></p><% end %>
-  <p class="muted">Posted by <%= er.user.profile&.full_name.to_s.split.first.presence || "a member" %> · expires in <%= distance_of_time_in_words(Time.current, er.expires_at) %></p>
+<%= link_to exchange_requests_path, class: "back-link" do %><%= icon :arrow, size: 16 %>Back to requests<% end %>
+<div class="detail">
+  <section class="card">
+    <div class="actions-row">
+      <span class="chip <%= er.need_cash? ? 'chip-cash' : 'chip-transfer' %>"><%= er.need_cash? ? "Needs cash" : "Needs a transfer" %></span>
+      <span class="badge <%= er.status %>"><%= er.status.humanize %></span>
+    </div>
+    <h1 class="detail-amount"><%= rupees(er.amount_inr) %> · <%= er.need_cash? ? "needs cash" : "needs a transfer" %></h1>
+    <p class="muted"><%= er.description %>.</p>
+    <div class="facts">
+      <div><%= icon :pin %><span><b><%= [er.area.presence, er.city].compact.join(", ") %></b></span></div>
+      <div><%= icon :user %><span>Posted by <b><%= first_name_of(er.user) %></b></span></div>
+      <div><%= icon :clock %><span>Expires in <b><%= distance_of_time_in_words(Time.current, er.expires_at) %></b></span></div>
+    </div>
+    <% if er.note.present? %><p class="req-note"><%= er.note %></p><% end %>
+  </section>
 
-  <% if er.user_id == current_user.id %>
-    <%= link_to "Edit", edit_exchange_request_path(er), class: "btn secondary" if policy(er).update? %>
-    <%= link_to "See offers", offers_path, class: "btn secondary" %>
-  <% elsif @existing_offer %>
-    <p>You sent an offer (<%= @existing_offer.status %>). <%= link_to "See offers", offers_path %></p>
-  <% elsif er.available? %>
-    <%= form_with url: exchange_request_offers_path(er), scope: :offer do |f| %>
-      <%= f.label :message, "Message (optional)" %>
-      <%= f.text_area :message, rows: 2, maxlength: 300, style: "width:100%;max-width:420px", placeholder: "When and where can you meet?" %>
-      <div><%= f.submit "Send offer to help" %></div>
+  <aside class="card">
+    <% if er.user_id == current_user.id %>
+      <h3>This is your request</h3>
+      <div class="actions-row">
+        <%= link_to "Edit", edit_exchange_request_path(er), class: "btn secondary" if policy(er).update? %>
+        <%= link_to "See offers", offers_path, class: "btn" %>
+      </div>
+    <% elsif @existing_offer %>
+      <h3>Offer sent</h3>
+      <p>Status: <span class="badge <%= @existing_offer.status %>"><%= @existing_offer.status.humanize %></span></p>
+      <%= link_to "See offers", offers_path, class: "btn secondary" %>
+    <% elsif er.available? %>
+      <h3>Can you help?</h3>
+      <p class="muted small">Send a short offer. Your phone number stays hidden until you both agree to share.</p>
+      <%= form_with url: exchange_request_offers_path(er), scope: :offer do |f| %>
+        <%= f.label :message, "Message (optional)" %>
+        <%= f.text_area :message, rows: 3, maxlength: 300, placeholder: "When and where can you meet?" %>
+        <div class="form-actions"><%= f.submit "Send offer to help" %></div>
+      <% end %>
+    <% else %>
+      <p class="muted">This request is no longer open.</p>
     <% end %>
-  <% else %>
-    <p class="muted">This request is no longer open.</p>
-  <% end %>
+  </aside>
 </div>
 <% if @matches&.any? %>
-  <h2>Possible matches nearby</h2>
+  <div class="section-title"><h2>Possible matches nearby</h2></div>
   <p class="muted">Opposite need, same city, similar amount.</p>
-  <% @matches.each do |m| %><%= render "card", er: m %><% end %>
+  <div class="grid grid-2"><% @matches.each do |m| %><%= render "card", er: m %><% end %></div>
 <% end %>

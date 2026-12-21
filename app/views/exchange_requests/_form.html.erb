@@ -3,17 +3,19 @@
 <% end %>
 <%= form_with model: exchange_request do |f| %>
   <label>What do you need?</label>
-  <label><%= f.radio_button :direction, :need_cash %> I need cash (I will send an online transfer)</label>
-  <label><%= f.radio_button :direction, :need_transfer %> I need money in my bank account (I will give cash)</label>
+  <div class="choices">
+    <label class="choice"><%= f.radio_button :direction, :need_cash %><div><b>I need cash</b><span>I will send an online transfer</span></div></label>
+    <label class="choice"><%= f.radio_button :direction, :need_transfer %><div><b>I need money in my bank account</b><span>I will give cash</span></div></label>
+  </div>
 
   <%= f.label :amount_inr, "Amount in ₹ (#{ExchangeRequest::MIN_AMOUNT_INR}–#{number_with_delimiter(ExchangeRequest::MAX_AMOUNT_INR)})" %>
   <%= f.number_field :amount_inr, min: ExchangeRequest::MIN_AMOUNT_INR, max: ExchangeRequest::MAX_AMOUNT_INR, step: 1, required: true %>
 
-  <%= f.label :city %>
-  <%= f.text_field :city, required: true %>
-  <%= f.label :area, "Area or landmark (optional, public)" %>
-  <%= f.text_field :area %>
+  <div class="field-row">
+    <div><%= f.label :city %><%= f.text_field :city, required: true %></div>
+    <div><%= f.label :area, "Area (optional, public)" %><%= f.text_field :area %></div>
+  </div>
   <%= f.label :note, "Note (optional, max 300 characters)" %>
-  <%= f.text_area :note, rows: 3, maxlength: 300, style: "width:100%;max-width:420px" %>
-  <div><%= f.submit %> <%= link_to "Cancel", exchange_requests_path, class: "btn secondary" %></div>
+  <%= f.text_area :note, rows: 3, maxlength: 300 %>
+  <div class="form-actions"><%= f.submit %> <%= link_to "Cancel", exchange_requests_path, class: "btn secondary" %></div>
 <% end %>

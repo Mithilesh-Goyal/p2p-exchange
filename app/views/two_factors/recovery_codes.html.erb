@@ -1,7 +1,7 @@
-<h1>Save your recovery codes</h1>
-<div class="card">
-  <p>Each code works once if you lose your phone. <b>They are shown only now.</b> Store them somewhere safe.</p>
+<div class="page-head"><div><h1>Save your recovery codes</h1></div></div>
+<div class="card form-card">
+  <div class="safety"><%= icon :lock, size: 18 %><span>Each code works once if you lose your phone. <b>They are shown only now.</b> Store them somewhere safe.</span></div>
   <pre><% @recovery_codes.each do |c| %><%= c %>
 <% end %></pre>
-  <%= link_to "Done", two_factor_path, class: "btn" %>
+  <div class="form-actions"><%= link_to "Done", two_factor_path, class: "btn" %></div>
 </div>

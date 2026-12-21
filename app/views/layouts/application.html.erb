@@ -25,34 +25,58 @@
   </head>
 
   <body>
-    <header class="site-header">
+    <header class="topbar">
       <div class="container bar">
-        <%= link_to "P2P Exchange", root_path, class: "brand" %>
-        <nav>
-          <% if user_signed_in? %>
-            <%= link_to "Browse", exchange_requests_path %>
-            <%= link_to "My requests", mine_exchange_requests_path %>
-            <%= link_to "Offers", offers_path %>
-            <%= link_to "My profile", profile_path %>
-            <%= link_to "Admin", admin_root_path if current_user.admin? || current_user.moderator? %>
-            <%= link_to "Security", two_factor_path %>
-            <%= link_to "Account", edit_user_registration_path %>
-            <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "link-button" %>
-          <% else %>
-            <%= link_to "Sign in", new_user_session_path %>
-            <%= link_to "Create account", new_user_registration_path, class: "btn" %>
-          <% end %>
-        </nav>
+        <%= link_to root_path, class: "brand", "aria-label": "P2P Exchange home" do %>
+          <span class="logo" aria-hidden="true">P2P</span><span class="brand-name">P2P Exchange</span>
+        <% end %>
+        <% if user_signed_in? %>
+          <nav class="desktop-nav" aria-label="Main">
+            <%= nav_item "Browse", exchange_requests_path, :search, active_if: controller_name == "exchange_requests" && action_name.in?(%w[index show]) %>
+            <%= nav_item "My requests", mine_exchange_requests_path, :requests, active_if: action_name == "mine" || (controller_name == "exchange_requests" && action_name.in?(%w[new edit create update])) %>
+            <%= nav_item "Offers", offers_path, :offers, active_if: controller_name.in?(%w[offers messages]) %>
+          </nav>
+          <details class="usermenu">
+            <summary aria-label="Account menu"><span class="avatar"><%= initials_for(current_user) %></span></summary>
+            <div class="menu">
+              <div class="menu-head"><b><%= display_name(current_user) %></b><span class="muted small"><%= current_user.email %></span></div>
+              <%= link_to profile_path do %><%= icon :user %>My profile<% end %>
+              <%= link_to two_factor_path do %><%= icon :lock %>Security<% end %>
+              <%= link_to edit_user_registration_path do %><%= icon :settings %>Account<% end %>
+              <% if current_user.admin? || current_user.moderator? %>
+                <%= link_to admin_root_path do %><%= icon :shield %>Admin<% end %>
+              <% end %>
+              <%= button_to destroy_user_session_path, method: :delete, class: "menu-signout" do %><%= icon :logout %>Sign out<% end %>
+            </div>
+          </details>
+        <% else %>
+          <nav class="auth-nav" aria-label="Account">
+            <%= link_to "Sign in", new_user_session_path, class: "nav-plain" %>
+            <%= link_to "Create account", new_user_registration_path, class: "btn btn-sm" %>
+          </nav>
+        <% end %>
       </div>
     </header>
-    <main class="container">
+
+    <main class="container page<%= ' auth-page' if devise_controller? %>">
       <% flash.each do |type, message| %>
-        <p class="flash flash-<%= type %>"><%= message %></p>
+        <div class="flash flash-<%= type %>" role="status"><%= message %></div>
       <% end %>
       <%= yield %>
     </main>
-    <footer class="container muted small">
-      We only connect people. We never hold, process or verify money.
+
+    <footer class="container site-footer">
+      <p>We only connect people. We never hold, process or verify money.</p>
     </footer>
+
+    <% if user_signed_in? %>
+      <nav class="tabbar" aria-label="Main">
+        <%= nav_item "Browse", exchange_requests_path, :search, active_if: controller_name == "exchange_requests" && action_name.in?(%w[index show]) %>
+        <%= nav_item "Requests", mine_exchange_requests_path, :requests, active_if: action_name == "mine" %>
+        <%= link_to new_exchange_request_path, class: "tab-post", "aria-label": "Post a request" do %><%= icon :plus, size: 24 %><% end %>
+        <%= nav_item "Offers", offers_path, :offers, active_if: controller_name.in?(%w[offers messages]) %>
+        <%= nav_item "Profile", profile_path, :user, active_if: controller_name == "profiles" %>
+      </nav>
+    <% end %>
   </body>
 </html>

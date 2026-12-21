@@ -1,10 +1,16 @@
-<h1>My profile</h1>
-<div class="card">
-  <p><b>Name:</b> <%= @profile.full_name.presence || "Not set" %></p>
-  <p><b>Email:</b> <%= current_user.email %></p>
-  <p><b>Mobile:</b> <%= current_user.phone.presence || "Not set" %></p>
-  <p><b>City:</b> <%= @profile.city.presence || "Not set" %></p>
-  <p><b>Language:</b> <%= { "en" => "English", "hi" => "Hindi" }[@profile.preferred_language] || "Not set" %></p>
-  <p><b>Date of birth:</b> <%= @profile.date_of_birth&.to_fs(:long) || "Not set" %></p>
-  <%= link_to "Edit profile", edit_profile_path, class: "btn" %>
+<div class="profile-head">
+  <span class="avatar lg"><%= initials_for(current_user) %></span>
+  <div><h1><%= @profile.full_name.presence || "My profile" %></h1><span class="muted"><%= current_user.email %></span></div>
+</div>
+<div class="card form-card">
+  <dl class="kv">
+    <dt>Name</dt><dd><%= @profile.full_name.presence || "Not set" %></dd>
+    <dt>Email</dt><dd><%= current_user.email %></dd>
+    <dt>Mobile</dt><dd><%= current_user.phone.presence || "Not set" %></dd>
+    <dt>City</dt><dd><%= @profile.city.presence || "Not set" %></dd>
+    <dt>Language</dt><dd><%= { "en" => "English", "hi" => "Hindi" }[@profile.preferred_language] || "Not set" %></dd>
+    <dt>Date of birth</dt><dd><%= @profile.date_of_birth&.to_fs(:long) || "Not set" %></dd>
+  </dl>
+  <div class="form-actions"><%= link_to "Edit profile", edit_profile_path, class: "btn" %>
+    <%= link_to "Security", two_factor_path, class: "btn secondary" %></div>
 </div>

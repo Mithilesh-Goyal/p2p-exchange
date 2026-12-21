@@ -1,5 +1,5 @@
 <%# locals: offer, other. Phone numbers appear only when both people have agreed to share. %>
-<div class="flash flash-notice">
+<div class="contact-box">
   <b><%= other.profile&.full_name %></b>
   <% if offer.phones_visible? %>
     · <%= other.phone %>
