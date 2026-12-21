@@ -8,6 +8,7 @@ services:
     name: p2p-exchange
     runtime: docker
     plan: free
+    region: singapore # keep in the same region as the Neon database
     healthCheckPath: /up
     envVars:
       - key: DATABASE_URL
