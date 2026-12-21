@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title) || "P2P Exchange" %></title>
+    <title><%= content_for(:title) || t("common.app_name") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="P2P Exchange">
@@ -27,32 +27,34 @@
   <body>
     <header class="topbar">
       <div class="container bar">
-        <%= link_to root_path, class: "brand", "aria-label": "P2P Exchange home" do %>
-          <span class="logo" aria-hidden="true">P2P</span><span class="brand-name">P2P Exchange</span>
+        <%= link_to root_path, class: "brand", "aria-label": t("nav.home") do %>
+          <span class="logo" aria-hidden="true">P2P</span><span class="brand-name"><%= t("common.app_name") %></span>
         <% end %>
         <% if user_signed_in? %>
-          <nav class="desktop-nav" aria-label="Main">
-            <%= nav_item "Browse", exchange_requests_path, :search, active_if: controller_name == "exchange_requests" && action_name.in?(%w[index show]) %>
-            <%= nav_item "My requests", mine_exchange_requests_path, :requests, active_if: action_name == "mine" || (controller_name == "exchange_requests" && action_name.in?(%w[new edit create update])) %>
-            <%= nav_item "Offers", offers_path, :offers, active_if: controller_name.in?(%w[offers messages]) %>
+          <nav class="desktop-nav" aria-label="<%= t("nav.main") %>">
+            <%= nav_item t("nav.browse"), exchange_requests_path, :search, active_if: controller_name == "exchange_requests" && action_name.in?(%w[index show]) %>
+            <%= nav_item t("nav.my_requests"), mine_exchange_requests_path, :requests, active_if: action_name == "mine" || (controller_name == "exchange_requests" && action_name.in?(%w[new edit create update])) %>
+            <%= nav_item t("nav.offers"), offers_path, :offers, active_if: controller_name.in?(%w[offers messages]) %>
           </nav>
+          <%= render "layouts/language_switch" %>
           <details class="usermenu">
-            <summary aria-label="Account menu"><span class="avatar"><%= initials_for(current_user) %></span></summary>
+            <summary aria-label="<%= t("nav.account_menu") %>"><span class="avatar"><%= initials_for(current_user) %></span></summary>
             <div class="menu">
               <div class="menu-head"><b><%= display_name(current_user) %></b><span class="muted small"><%= current_user.email %></span></div>
-              <%= link_to profile_path do %><%= icon :user %>My profile<% end %>
-              <%= link_to two_factor_path do %><%= icon :lock %>Security<% end %>
-              <%= link_to edit_user_registration_path do %><%= icon :settings %>Account<% end %>
+              <%= link_to profile_path do %><%= icon :user %><%= t("nav.my_profile") %><% end %>
+              <%= link_to two_factor_path do %><%= icon :lock %><%= t("nav.security") %><% end %>
+              <%= link_to edit_user_registration_path do %><%= icon :settings %><%= t("nav.account") %><% end %>
               <% if current_user.admin? || current_user.moderator? %>
-                <%= link_to admin_root_path do %><%= icon :shield %>Admin<% end %>
+                <%= link_to admin_root_path do %><%= icon :shield %><%= t("nav.admin") %><% end %>
               <% end %>
-              <%= button_to destroy_user_session_path, method: :delete, class: "menu-signout" do %><%= icon :logout %>Sign out<% end %>
+              <%= button_to destroy_user_session_path, method: :delete, class: "menu-signout" do %><%= icon :logout %><%= t("nav.sign_out") %><% end %>
             </div>
           </details>
         <% else %>
-          <nav class="auth-nav" aria-label="Account">
-            <%= link_to "Sign in", new_user_session_path, class: "nav-plain" %>
-            <%= link_to "Create account", new_user_registration_path, class: "btn btn-sm" %>
+          <%= render "layouts/language_switch" %>
+          <nav class="auth-nav" aria-label="<%= t("nav.account") %>">
+            <%= link_to t("nav.sign_in"), new_user_session_path, class: "nav-plain" %>
+            <%= link_to t("nav.create_account"), new_user_registration_path, class: "btn btn-sm" %>
           </nav>
         <% end %>
       </div>
@@ -66,16 +68,16 @@
     </main>
 
     <footer class="container site-footer">
-      <p>We only connect people. We never hold, process or verify money.</p>
+      <p><%= t("common.footer") %></p>
     </footer>
 
     <% if user_signed_in? %>
-      <nav class="tabbar" aria-label="Main">
-        <%= nav_item "Browse", exchange_requests_path, :search, active_if: controller_name == "exchange_requests" && action_name.in?(%w[index show]) %>
-        <%= nav_item "Requests", mine_exchange_requests_path, :requests, active_if: action_name == "mine" %>
-        <%= link_to new_exchange_request_path, class: "tab-post", "aria-label": "Post a request" do %><%= icon :plus, size: 24 %><% end %>
-        <%= nav_item "Offers", offers_path, :offers, active_if: controller_name.in?(%w[offers messages]) %>
-        <%= nav_item "Profile", profile_path, :user, active_if: controller_name == "profiles" %>
+      <nav class="tabbar" aria-label="<%= t("nav.main") %>">
+        <%= nav_item t("nav.browse"), exchange_requests_path, :search, active_if: controller_name == "exchange_requests" && action_name.in?(%w[index show]) %>
+        <%= nav_item t("nav.requests"), mine_exchange_requests_path, :requests, active_if: action_name == "mine" %>
+        <%= link_to new_exchange_request_path, class: "tab-post", "aria-label": t("nav.post_request") do %><%= icon :plus, size: 24 %><% end %>
+        <%= nav_item t("nav.offers"), offers_path, :offers, active_if: controller_name.in?(%w[offers messages]) %>
+        <%= nav_item t("nav.profile"), profile_path, :user, active_if: controller_name == "profiles" %>
       </nav>
     <% end %>
   </body>

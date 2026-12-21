@@ -1,23 +1,23 @@
 <div class="page-head">
   <div>
-    <h1>Browse requests</h1>
-    <p>Open requests from other people. Send an offer if you can help. Money is never handled here: you meet and settle directly.</p>
+    <h1><%= t(".title") %></h1>
+    <p><%= t(".intro") %></p>
   </div>
-  <%= link_to new_exchange_request_path, class: "btn" do %><%= icon :plus %>Post a request<% end %>
+  <%= link_to new_exchange_request_path, class: "btn" do %><%= icon :plus %><%= t("nav.post_request") %><% end %>
 </div>
 
 <%= form_with url: exchange_requests_path, method: :get, class: "card filters" do %>
-  <div><%= label_tag :direction, "Type" %>
-    <%= select_tag :direction, options_for_select([["Needs cash (you would give cash)", "need_cash"], ["Needs transfer (you would send a transfer)", "need_transfer"]], params[:direction]), include_blank: "Any" %></div>
-  <div><%= label_tag :city, "City" %><%= text_field_tag :city, params[:city], placeholder: "Any city" %></div>
-  <div><%= label_tag :min, "Min ₹" %><%= number_field_tag :min, params[:min], placeholder: "0", min: 0 %></div>
-  <div><%= label_tag :max, "Max ₹" %><%= number_field_tag :max, params[:max], placeholder: "Any", min: 0 %></div>
-  <div><%= submit_tag "Filter" %></div>
+  <div><%= label_tag :direction, t(".type") %>
+    <%= select_tag :direction, options_for_select([[t(".need_cash_option"), "need_cash"], [t(".need_transfer_option"), "need_transfer"]], params[:direction]), include_blank: t(".any") %></div>
+  <div><%= label_tag :city, t(".city") %><%= text_field_tag :city, params[:city], placeholder: t(".any_city") %></div>
+  <div><%= label_tag :min, t(".min") %><%= number_field_tag :min, params[:min], placeholder: "0", min: 0 %></div>
+  <div><%= label_tag :max, t(".max") %><%= number_field_tag :max, params[:max], placeholder: t(".any"), min: 0 %></div>
+  <div><%= submit_tag t(".filter") %></div>
 <% end %>
 
 <% if @exchange_requests.empty? %>
-  <div class="empty"><%= icon :search, size: 32 %><p>No open requests match. Try a different city or post your own.</p>
-    <%= link_to "Post a request", new_exchange_request_path, class: "btn btn-sm" %></div>
+  <div class="empty"><%= icon :search, size: 32 %><p><%= t(".empty") %></p>
+    <%= link_to t("nav.post_request"), new_exchange_request_path, class: "btn btn-sm" %></div>
 <% else %>
   <div class="grid grid-2">
     <% @exchange_requests.each do |er| %><%= render "card", er: er %><% end %>

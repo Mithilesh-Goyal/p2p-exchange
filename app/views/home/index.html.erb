@@ -1,35 +1,35 @@
 <% if user_signed_in? %>
   <section class="greeting page-head">
     <div>
-      <h1>Hi, <%= first_name_of(current_user, fallback: "there") %></h1>
-      <p>Here is what is happening with your exchanges.</p>
+      <h1><%= t(".greeting", name: first_name_of(current_user, fallback: t(".greeting_fallback"))) %></h1>
+      <p><%= t(".greeting_sub") %></p>
     </div>
-    <%= link_to new_exchange_request_path, class: "btn" do %><%= icon :plus %>Post a request<% end %>
+    <%= link_to new_exchange_request_path, class: "btn" do %><%= icon :plus %><%= t("nav.post_request") %><% end %>
   </section>
 
   <% unless @ready %>
     <div class="callout">
       <%= icon :user, size: 22 %>
-      <p><b>Finish your profile to start.</b> Add your name, mobile number, city and date of birth before posting or answering requests.</p>
-      <%= link_to "Complete profile", edit_profile_path, class: "btn btn-sm" %>
+      <p><%= t(".profile_callout_html") %></p>
+      <%= link_to t(".complete_profile"), edit_profile_path, class: "btn btn-sm" %>
     </div>
   <% end %>
 
   <div class="stats">
     <%= link_to mine_exchange_requests_path, class: "card stat" do %>
-      <b><%= @my_open_requests %></b><span>Your open requests</span>
+      <b><%= @my_open_requests %></b><span><%= t(".open_requests") %></span>
     <% end %>
     <%= link_to offers_path, class: "card stat" do %>
-      <b><%= @pending_offers %></b><span>Offers waiting for you</span>
+      <b><%= @pending_offers %></b><span><%= t(".offers_waiting") %></span>
     <% end %>
   </div>
 
   <div class="section-title">
-    <h2>Newest requests<%= " in #{current_user.profile.city}" if current_user.profile&.city.present? %></h2>
-    <%= link_to "See all", exchange_requests_path %>
+    <h2><%= current_user.profile&.city.present? ? t(".newest_in", city: current_user.profile.city) : t(".newest") %></h2>
+    <%= link_to t("common.see_all"), exchange_requests_path %>
   </div>
   <% if @nearby.empty? %>
-    <div class="empty"><%= icon :search, size: 32 %><p>No open requests nearby right now.</p><%= link_to "Post the first one", new_exchange_request_path, class: "btn btn-sm" %></div>
+    <div class="empty"><%= icon :search, size: 32 %><p><%= t(".empty") %></p><%= link_to t(".post_first"), new_exchange_request_path, class: "btn btn-sm" %></div>
   <% else %>
     <div class="grid grid-2">
       <% @nearby.each do |er| %><%= render "exchange_requests/card", er: er %><% end %>
@@ -37,25 +37,24 @@
   <% end %>
 <% else %>
   <section class="hero">
-    <h1>Swap cash and transfers with people near you</h1>
-    <p>Some people need cash. Others need money in their bank account. We introduce them to each other, and every exchange happens in person, directly between the two of you.</p>
+    <h1><%= t(".hero_title") %></h1>
+    <p><%= t(".hero_text") %></p>
     <div class="actions-row">
-      <%= link_to "Create account", new_user_registration_path, class: "btn btn-lg" %>
-      <%= link_to "Sign in", new_user_session_path, class: "btn btn-lg secondary" %>
+      <%= link_to t("nav.create_account"), new_user_registration_path, class: "btn btn-lg" %>
+      <%= link_to t("nav.sign_in"), new_user_session_path, class: "btn btn-lg secondary" %>
     </div>
   </section>
 
-  <div class="section-title"><h2>How it works</h2></div>
+  <div class="section-title"><h2><%= t(".how_title") %></h2></div>
   <div class="steps">
-    <div class="step"><h3>Create a profile</h3><p>Add your name, city and mobile number. You must be 18 or older.</p></div>
-    <div class="step"><h3>Post or answer a request</h3><p>Say how much you need and in what form, or offer to help someone nearby.</p></div>
-    <div class="step"><h3>Chat and agree</h3><p>Use the private chat to settle where and when. Phone numbers stay hidden until you both choose to share.</p></div>
-    <div class="step"><h3>Meet in a public place</h3><p>Swap in person and check your own banking app before handing over cash.</p></div>
+    <% (1..4).each do |n| %>
+      <div class="step"><h3><%= t(".step#{n}_title") %></h3><p><%= t(".step#{n}_text") %></p></div>
+    <% end %>
   </div>
 
   <div class="trust">
-    <div><%= icon :shield, size: 22 %><span><b>We never touch your money.</b> No payments, wallets or escrow here.</span></div>
-    <div><%= icon :lock, size: 22 %><span><b>Your number stays private</b> until you and your match both agree to share it.</span></div>
-    <div><%= icon :users, size: 22 %><span><b>Two-factor sign-in</b> is available to protect your account.</span></div>
+    <div><%= icon :shield, size: 22 %><span><%= t(".trust1_html") %></span></div>
+    <div><%= icon :lock, size: 22 %><span><%= t(".trust2_html") %></span></div>
+    <div><%= icon :users, size: 22 %><span><%= t(".trust3_html") %></span></div>
   </div>
 <% end %>

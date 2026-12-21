@@ -1,16 +1,16 @@
 <div class="profile-head">
   <span class="avatar lg"><%= initials_for(current_user) %></span>
-  <div><h1><%= @profile.full_name.presence || "My profile" %></h1><span class="muted"><%= current_user.email %></span></div>
+  <div><h1><%= @profile.full_name.presence || t(".title") %></h1><span class="muted"><%= current_user.email %></span></div>
 </div>
 <div class="card form-card">
   <dl class="kv">
-    <dt>Name</dt><dd><%= @profile.full_name.presence || "Not set" %></dd>
-    <dt>Email</dt><dd><%= current_user.email %></dd>
-    <dt>Mobile</dt><dd><%= current_user.phone.presence || "Not set" %></dd>
-    <dt>City</dt><dd><%= @profile.city.presence || "Not set" %></dd>
-    <dt>Languages</dt><dd><%= @profile.language_names.to_sentence.presence || "Not set" %></dd>
-    <dt>Date of birth</dt><dd><%= @profile.date_of_birth&.to_fs(:long) || "Not set" %></dd>
+    <dt><%= t(".name") %></dt><dd><%= @profile.full_name.presence || t("common.not_set") %></dd>
+    <dt><%= t(".email") %></dt><dd><%= current_user.email %></dd>
+    <dt><%= t(".mobile") %></dt><dd><%= current_user.phone.presence || t("common.not_set") %></dd>
+    <dt><%= t(".city") %></dt><dd><%= @profile.city.presence || t("common.not_set") %></dd>
+    <dt><%= t(".languages") %></dt><dd><%= @profile.language_names.to_sentence.presence || t("common.not_set") %></dd>
+    <dt><%= t(".dob") %></dt><dd><%= @profile.date_of_birth ? l(@profile.date_of_birth, format: :long) : t("common.not_set") %></dd>
   </dl>
-  <div class="form-actions"><%= link_to "Edit profile", edit_profile_path, class: "btn" %>
-    <%= link_to "Security", two_factor_path, class: "btn secondary" %></div>
+  <div class="form-actions"><%= link_to t(".edit"), edit_profile_path, class: "btn" %>
+    <%= link_to t(".security"), two_factor_path, class: "btn secondary" %></div>
 </div>

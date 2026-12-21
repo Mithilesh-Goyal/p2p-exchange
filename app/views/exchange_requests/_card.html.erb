@@ -1,13 +1,13 @@
 <article class="req-card">
   <div class="req-top">
-    <span class="chip <%= er.need_cash? ? 'chip-cash' : 'chip-transfer' %>"><%= icon(er.need_cash? ? :cash : :phone, size: 14) %><%= er.need_cash? ? "Needs cash" : "Needs transfer" %></span>
+    <span class="chip <%= er.need_cash? ? 'chip-cash' : 'chip-transfer' %>"><%= icon(er.need_cash? ? :cash : :phone, size: 14) %><%= er.need_cash? ? t("exchange_requests.card.needs_cash") : t("exchange_requests.card.needs_transfer") %></span>
     <span class="req-amount"><%= rupees(er.amount_inr) %></span>
   </div>
   <p class="req-place"><%= icon :pin, size: 16 %><%= [er.area.presence, er.city].compact.join(", ") %></p>
   <p class="req-desc"><%= er.description %>.</p>
   <% if er.note.present? %><p class="req-note"><%= er.note %></p><% end %>
   <div class="req-foot">
-    <span class="req-meta"><%= first_name_of(er.user) %> · <%= time_ago_in_words(er.created_at) %> ago · expires in <%= distance_of_time_in_words(Time.current, er.expires_at) %></span>
-    <%= link_to local_assigns[:cta] || "View", exchange_request_path(er), class: "btn btn-sm secondary" %>
+    <span class="req-meta"><%= t("exchange_requests.card.meta", name: first_name_of(er.user, fallback: t("common.a_member")), posted: time_ago_in_words(er.created_at), expires: distance_of_time_in_words(Time.current, er.expires_at)) %></span>
+    <%= link_to local_assigns[:cta] || t("common.view"), exchange_request_path(er), class: "btn btn-sm secondary" %>
   </div>
 </article>

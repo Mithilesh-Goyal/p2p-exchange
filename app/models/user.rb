@@ -15,7 +15,7 @@ class User < ApplicationRecord
   enum :role, { member: 0, moderator: 1, admin: 2 }
   enum :status, { active: 0, suspended: 1, banned: 2 }
 
-  validates :phone, format: { with: /\A\+91[6-9]\d{9}\z/, message: "must be an Indian mobile number like +919876543210" },
+  validates :phone, format: { with: /\A\+91[6-9]\d{9}\z/, message: :invalid_indian_mobile },
                     allow_blank: true
 
   after_create :build_default_profile

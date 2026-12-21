@@ -3,15 +3,15 @@
   <b><%= other.profile&.full_name %></b>
   <% if offer.phones_visible? %>
     · <%= other.phone %>
-    <br><span class="muted">Meet in a public place. Check your own banking app before handing over cash.</span>
+    <br><span class="muted"><%= t("offers.contact.visible_note") %></span>
   <% elsif offer.phone_shared_by?(current_user) %>
-    <br><span class="muted">You offered to share your number. It is revealed when <%= other.profile&.full_name.to_s.split.first || "they" %> agrees too.</span>
+    <br><span class="muted"><%= t("offers.contact.you_shared", name: other.profile&.full_name.to_s.split.first || t("offers.contact.they")) %></span>
   <% else %>
-    <br><span class="muted">Phone numbers are hidden. Chat first, and share yours only if you are comfortable.</span>
+    <br><span class="muted"><%= t("offers.contact.hidden") %></span>
   <% end %>
   <% if policy(offer).share_phone? %>
-    <%= button_to "Share my number", share_phone_offer_path(offer), method: :patch, class: "small-btn secondary" %>
+    <%= button_to t("offers.contact.share"), share_phone_offer_path(offer), method: :patch, class: "small-btn secondary" %>
   <% elsif policy(offer).unshare_phone? %>
-    <%= button_to "Stop sharing", unshare_phone_offer_path(offer), method: :patch, class: "small-btn secondary" %>
+    <%= button_to t("offers.contact.stop"), unshare_phone_offer_path(offer), method: :patch, class: "small-btn secondary" %>
   <% end %>
 </div>

@@ -1,47 +1,47 @@
 <% er = @exchange_request %>
-<%= link_to exchange_requests_path, class: "back-link" do %><%= icon :arrow, size: 16 %>Back to requests<% end %>
+<%= link_to exchange_requests_path, class: "back-link" do %><%= icon :arrow, size: 16 %><%= t(".back") %><% end %>
 <div class="detail">
   <section class="card">
     <div class="actions-row">
-      <span class="chip <%= er.need_cash? ? 'chip-cash' : 'chip-transfer' %>"><%= er.need_cash? ? "Needs cash" : "Needs a transfer" %></span>
-      <span class="badge <%= er.status %>"><%= er.status.humanize %></span>
+      <span class="chip <%= er.need_cash? ? 'chip-cash' : 'chip-transfer' %>"><%= er.need_cash? ? t(".needs_cash") : t(".needs_transfer") %></span>
+      <span class="badge <%= er.status %>"><%= enum_text(er, :status) %></span>
     </div>
-    <h1 class="detail-amount"><%= rupees(er.amount_inr) %> · <%= er.need_cash? ? "needs cash" : "needs a transfer" %></h1>
+    <h1 class="detail-amount"><%= er.need_cash? ? t(".title_cash", amount: rupees(er.amount_inr)) : t(".title_transfer", amount: rupees(er.amount_inr)) %></h1>
     <p class="muted"><%= er.description %>.</p>
     <div class="facts">
       <div><%= icon :pin %><span><b><%= [er.area.presence, er.city].compact.join(", ") %></b></span></div>
-      <div><%= icon :user %><span>Posted by <b><%= first_name_of(er.user) %></b></span></div>
-      <div><%= icon :clock %><span>Expires in <b><%= distance_of_time_in_words(Time.current, er.expires_at) %></b></span></div>
+      <div><%= icon :user %><span><%= t(".posted_by_html", name: h(first_name_of(er.user, fallback: t("common.a_member")))) %></span></div>
+      <div><%= icon :clock %><span><%= t(".expires_in_html", time: distance_of_time_in_words(Time.current, er.expires_at)) %></span></div>
     </div>
     <% if er.note.present? %><p class="req-note"><%= er.note %></p><% end %>
   </section>
 
   <aside class="card">
     <% if er.user_id == current_user.id %>
-      <h3>This is your request</h3>
+      <h3><%= t(".yours") %></h3>
       <div class="actions-row">
-        <%= link_to "Edit", edit_exchange_request_path(er), class: "btn secondary" if policy(er).update? %>
-        <%= link_to "See offers", offers_path, class: "btn" %>
+        <%= link_to t("common.edit"), edit_exchange_request_path(er), class: "btn secondary" if policy(er).update? %>
+        <%= link_to t(".see_offers"), offers_path, class: "btn" %>
       </div>
     <% elsif @existing_offer %>
-      <h3>Offer sent</h3>
-      <p>Status: <span class="badge <%= @existing_offer.status %>"><%= @existing_offer.status.humanize %></span></p>
-      <%= link_to "See offers", offers_path, class: "btn secondary" %>
+      <h3><%= t(".offer_sent") %></h3>
+      <p><%= t(".status") %> <span class="badge <%= @existing_offer.status %>"><%= enum_text(@existing_offer, :status) %></span></p>
+      <%= link_to t(".see_offers"), offers_path, class: "btn secondary" %>
     <% elsif er.available? %>
-      <h3>Can you help?</h3>
-      <p class="muted small">Send a short offer. Your phone number stays hidden until you both agree to share.</p>
+      <h3><%= t(".help_title") %></h3>
+      <p class="muted small"><%= t(".help_hint") %></p>
       <%= form_with url: exchange_request_offers_path(er), scope: :offer do |f| %>
-        <%= f.label :message, "Message (optional)" %>
-        <%= f.text_area :message, rows: 3, maxlength: 300, placeholder: "When and where can you meet?" %>
-        <div class="form-actions"><%= f.submit "Send offer to help" %></div>
+        <%= f.label :message, t(".message_label") %>
+        <%= f.text_area :message, rows: 3, maxlength: 300, placeholder: t(".message_placeholder") %>
+        <div class="form-actions"><%= f.submit t(".send_offer") %></div>
       <% end %>
     <% else %>
-      <p class="muted">This request is no longer open.</p>
+      <p class="muted"><%= t(".closed") %></p>
     <% end %>
   </aside>
 </div>
 <% if @matches&.any? %>
-  <div class="section-title"><h2>Possible matches nearby</h2></div>
-  <p class="muted">Opposite need, same city, similar amount.</p>
+  <div class="section-title"><h2><%= t(".matches_title") %></h2></div>
+  <p class="muted"><%= t(".matches_hint") %></p>
   <div class="grid grid-2"><% @matches.each do |m| %><%= render "card", er: m %><% end %></div>
 <% end %>

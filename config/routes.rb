@@ -33,6 +33,8 @@ Rails.application.routes.draw do
     resources :users, only: %i[index update]
   end
 
+  get "locale/:locale", to: "locales#update", as: :locale, constraints: { locale: /en|hi/ }
+
   get "up" => "rails/health#show", as: :rails_health_check
 
   # Installable web app (PWA). The service worker route stays off: no offline caching of personal data.

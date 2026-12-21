@@ -18,8 +18,12 @@ class Profile < ApplicationRecord
     full_name.present? && city.present? && date_of_birth.present?
   end
 
+  def self.language_name(code)
+    I18n.t("languages.#{code}", default: LANGUAGES[code])
+  end
+
   def language_names
-    languages.filter_map { |code| LANGUAGES[code] }
+    languages.select { |code| LANGUAGES.key?(code) }.map { |code| self.class.language_name(code) }
   end
 
   private
@@ -31,12 +35,12 @@ class Profile < ApplicationRecord
 
   def languages_are_known
     unknown = languages - LANGUAGES.keys
-    errors.add(:languages, "include an unknown language") if unknown.any?
+    errors.add(:languages, :unknown) if unknown.any?
   end
 
   def must_be_adult
     return if date_of_birth.blank?
 
-    errors.add(:date_of_birth, "must make you at least #{MINIMUM_AGE} years old") if date_of_birth > MINIMUM_AGE.years.ago.to_date
+    errors.add(:date_of_birth, :too_young, age: MINIMUM_AGE) if date_of_birth > MINIMUM_AGE.years.ago.to_date
   end
 end

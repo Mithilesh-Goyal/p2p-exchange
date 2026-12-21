@@ -12,10 +12,10 @@ module Admin
       user = User.find(params[:id])
       authorize user
       status = params.expect(:status)
-      return redirect_to(admin_users_path, alert: "Unknown status.") unless User.statuses.key?(status)
+      return redirect_to(admin_users_path, alert: t("flash.unknown_status")) unless User.statuses.key?(status)
 
       user.update!(status: status)
-      redirect_to admin_users_path(q: params[:q]), notice: "#{user.email} is now #{status}."
+      redirect_to admin_users_path(q: params[:q]), notice: t("flash.user_status_changed", email: user.email, status: t("enums.user.status.#{status}"))
     end
   end
 end

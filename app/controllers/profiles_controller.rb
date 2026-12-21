@@ -12,7 +12,7 @@ class ProfilesController < ApplicationController
       current_user.update!(phone: params[:phone].presence)
       @profile.update!(profile_params)
     end
-    redirect_to profile_path, notice: "Profile updated."
+    redirect_to profile_path, notice: t("flash.profile_updated")
   rescue ActiveRecord::RecordInvalid => e
     @profile.errors.merge!(e.record.errors) if e.record.is_a?(User)
     render :edit, status: :unprocessable_content

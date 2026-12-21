@@ -14,16 +14,16 @@ class TwoFactorsController < ApplicationController
       @recovery_codes = current_user.enable_otp!(secret)
       render :recovery_codes
     else
-      redirect_to two_factor_path, alert: "That code did not match. Try the current code from your app."
+      redirect_to two_factor_path, alert: t("flash.two_factor_code_wrong")
     end
   end
 
   def destroy
     if current_user.valid_password?(params[:current_password]) && current_user.verify_otp_code(params[:code])
       current_user.disable_otp!
-      redirect_to two_factor_path, notice: "Two-factor authentication is off."
+      redirect_to two_factor_path, notice: t("flash.two_factor_off")
     else
-      redirect_to two_factor_path, alert: "Wrong password or code. Two-factor authentication was not changed."
+      redirect_to two_factor_path, alert: t("flash.two_factor_off_failed")
     end
   end
 
@@ -32,7 +32,7 @@ class TwoFactorsController < ApplicationController
       @recovery_codes = current_user.regenerate_recovery_codes!
       render :recovery_codes
     else
-      redirect_to two_factor_path, alert: "Wrong password. Recovery codes were not changed."
+      redirect_to two_factor_path, alert: t("flash.recovery_codes_failed")
     end
   end
 end

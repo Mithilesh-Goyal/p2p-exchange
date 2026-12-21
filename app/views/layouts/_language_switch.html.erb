@@ -1,0 +1,4 @@
+<% other_locale = I18n.locale == :hi ? :en : :hi %>
+<%= link_to locale_path(other_locale), class: "lang-switch", lang: other_locale, "aria-label": t("switcher.label") do %>
+  <%= icon :globe, size: 16 %><span><%= t("switcher.#{other_locale}") %></span>
+<% end %>

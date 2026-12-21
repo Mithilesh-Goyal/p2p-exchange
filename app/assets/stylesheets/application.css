@@ -67,6 +67,10 @@ p { margin: 0 0 10px; }
 .nav-item:hover { background: var(--card-soft); color: var(--text); }
 .nav-item.active { background: var(--brand-soft); color: var(--brand); }
 .auth-nav { display: flex; align-items: center; gap: 14px; }
+.lang-switch { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--text);
+               text-decoration: none; font-weight: 600; font-size: .88rem; background: var(--card); }
+.lang-switch:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); color: var(--brand); }
+.auth-nav, .usermenu { margin-left: 0; }
 .nav-plain { color: var(--text); font-weight: 600; text-decoration: none; }
 .usermenu { position: relative; }
 .usermenu summary { list-style: none; cursor: pointer; display: block; border-radius: 999px; }

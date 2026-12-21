@@ -1,25 +1,25 @@
 <div class="page-head">
-  <div><h1>My requests</h1><p>Everything you have posted, and how it is going.</p></div>
-  <%= link_to new_exchange_request_path, class: "btn" do %><%= icon :plus %>Post a request<% end %>
+  <div><h1><%= t(".title") %></h1><p><%= t(".subtitle") %></p></div>
+  <%= link_to new_exchange_request_path, class: "btn" do %><%= icon :plus %><%= t("nav.post_request") %><% end %>
 </div>
 <% if @exchange_requests.empty? %>
-  <div class="empty"><%= icon :requests, size: 32 %><p>You have not posted anything yet.</p>
-    <%= link_to "Post your first request", new_exchange_request_path, class: "btn btn-sm" %></div>
+  <div class="empty"><%= icon :requests, size: 32 %><p><%= t(".empty") %></p>
+    <%= link_to t(".post_first"), new_exchange_request_path, class: "btn btn-sm" %></div>
 <% end %>
 <div class="grid grid-2">
 <% @exchange_requests.each do |er| %>
   <article class="req-card">
     <div class="req-top">
-      <span class="badge <%= er.status %>"><%= er.status.humanize %></span>
+      <span class="badge <%= er.status %>"><%= enum_text(er, :status) %></span>
       <span class="req-amount"><%= rupees(er.amount_inr) %></span>
     </div>
     <p class="req-place"><%= icon :pin, size: 16 %><%= er.city %></p>
-    <p class="req-desc"><%= er.description %> · <%= pluralize(er.offers.count, "offer") %></p>
+    <p class="req-desc"><%= er.description %> · <%= t(".offers_count", count: er.offers.count) %></p>
     <div class="req-foot">
-      <%= link_to "Open", exchange_request_path(er), class: "btn btn-sm secondary" %>
+      <%= link_to t(".open"), exchange_request_path(er), class: "btn btn-sm secondary" %>
       <% if policy(er).cancel? %>
-        <%= button_to "Cancel", cancel_exchange_request_path(er), method: :patch, class: "danger small-btn",
-              form: { data: { turbo_confirm: "Cancel this request?" } } %>
+        <%= button_to t(".cancel"), cancel_exchange_request_path(er), method: :patch, class: "danger small-btn",
+              form: { data: { turbo_confirm: t(".cancel_confirm") } } %>
       <% end %>
     </div>
   </article>

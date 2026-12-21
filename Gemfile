@@ -49,6 +49,8 @@ gem "rspec-rails", "~> 8.1", groups: [ :development, :test ]
 gem "factory_bot_rails", "~> 6.5", groups: [ :development, :test ]
 
 gem "devise", ">= 5.0"
+gem "devise-i18n"
+gem "rails-i18n"
 gem "pundit", ">= 2.5"
 gem "rack-attack", ">= 6.8"
 gem "audited", ">= 5.8"

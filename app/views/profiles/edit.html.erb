@@ -1,31 +1,31 @@
-<div class="page-head"><div><h1>Edit profile</h1><p>This is shown to people you trade with. Your number stays hidden until you choose to share it.</p></div></div>
+<div class="page-head"><div><h1><%= t(".title") %></h1><p><%= t(".subtitle") %></p></div></div>
 <div class="card form-card">
   <% if @profile.errors.any? %>
     <div class="errors"><ul><% @profile.errors.full_messages.each do |m| %><li><%= m %></li><% end %></ul></div>
   <% end %>
   <%= form_with model: @profile, url: profile_path, method: :patch do |f| %>
-    <%= f.label :full_name, "Full name" %>
+    <%= f.label :full_name, t(".full_name") %>
     <%= f.text_field :full_name %>
 
-    <%= label_tag :phone, "Mobile number (+91…)" %>
+    <%= label_tag :phone, t(".mobile") %>
     <%= telephone_field_tag :phone, params[:phone] || current_user.phone, placeholder: "+919876543210" %>
 
-    <%= f.label :city, "City" %>
+    <%= f.label :city, t(".city") %>
     <%= f.text_field :city %>
 
     <fieldset class="languages">
-      <legend>Languages you speak</legend>
-      <p class="hint">Pick as many as you like. People you trade with can see them.</p>
+      <legend><%= t(".languages") %></legend>
+      <p class="hint"><%= t(".languages_hint") %></p>
       <div class="chip-select">
-        <%= f.collection_check_boxes :languages, Profile::LANGUAGES, :first, :last do |b| %>
+        <%= f.collection_check_boxes :languages, Profile::LANGUAGES.keys.map { |code| [code, Profile.language_name(code)] }, :first, :last do |b| %>
           <label class="chip-option"><%= b.check_box %><span><%= b.text %></span></label>
         <% end %>
       </div>
     </fieldset>
 
-    <%= f.label :date_of_birth, "Date of birth (must be 18+)" %>
+    <%= f.label :date_of_birth, t(".dob") %>
     <%= f.date_field :date_of_birth %>
 
-    <div class="form-actions"><%= f.submit "Save" %> <%= link_to "Cancel", profile_path, class: "btn secondary" %></div>
+    <div class="form-actions"><%= f.submit t(".save") %> <%= link_to t("common.cancel"), profile_path, class: "btn secondary" %></div>
   <% end %>
 </div>

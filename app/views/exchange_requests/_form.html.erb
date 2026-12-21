@@ -2,20 +2,20 @@
   <div class="errors"><ul><% exchange_request.errors.full_messages.each do |m| %><li><%= m %></li><% end %></ul></div>
 <% end %>
 <%= form_with model: exchange_request do |f| %>
-  <label>What do you need?</label>
+  <label><%= t("exchange_requests.form.what_need") %></label>
   <div class="choices">
-    <label class="choice"><%= f.radio_button :direction, :need_cash %><div><b>I need cash</b><span>I will send an online transfer</span></div></label>
-    <label class="choice"><%= f.radio_button :direction, :need_transfer %><div><b>I need money in my bank account</b><span>I will give cash</span></div></label>
+    <label class="choice"><%= f.radio_button :direction, :need_cash %><div><b><%= t("exchange_requests.form.need_cash") %></b><span><%= t("exchange_requests.form.need_cash_hint") %></span></div></label>
+    <label class="choice"><%= f.radio_button :direction, :need_transfer %><div><b><%= t("exchange_requests.form.need_transfer") %></b><span><%= t("exchange_requests.form.need_transfer_hint") %></span></div></label>
   </div>
 
-  <%= f.label :amount_inr, "Amount in ₹ (#{ExchangeRequest::MIN_AMOUNT_INR}–#{number_with_delimiter(ExchangeRequest::MAX_AMOUNT_INR)})" %>
+  <%= f.label :amount_inr, t("exchange_requests.form.amount", min: ExchangeRequest::MIN_AMOUNT_INR, max: number_with_delimiter(ExchangeRequest::MAX_AMOUNT_INR)) %>
   <%= f.number_field :amount_inr, min: ExchangeRequest::MIN_AMOUNT_INR, max: ExchangeRequest::MAX_AMOUNT_INR, step: 1, required: true %>
 
   <div class="field-row">
-    <div><%= f.label :city %><%= f.text_field :city, required: true %></div>
-    <div><%= f.label :area, "Area (optional, public)" %><%= f.text_field :area %></div>
+    <div><%= f.label :city, t("exchange_requests.form.city") %><%= f.text_field :city, required: true %></div>
+    <div><%= f.label :area, t("exchange_requests.form.area") %><%= f.text_field :area %></div>
   </div>
-  <%= f.label :note, "Note (optional, max 300 characters)" %>
+  <%= f.label :note, t("exchange_requests.form.note") %>
   <%= f.text_area :note, rows: 3, maxlength: 300 %>
-  <div class="form-actions"><%= f.submit %> <%= link_to "Cancel", exchange_requests_path, class: "btn secondary" %></div>
+  <div class="form-actions"><%= f.submit(exchange_request.new_record? ? t("exchange_requests.form.post") : t("exchange_requests.form.save")) %> <%= link_to t("common.cancel"), exchange_requests_path, class: "btn secondary" %></div>
 <% end %>

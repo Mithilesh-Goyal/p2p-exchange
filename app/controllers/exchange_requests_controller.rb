@@ -31,7 +31,7 @@ class ExchangeRequestsController < ApplicationController
     @exchange_request = current_user.exchange_requests.new(request_params)
     authorize @exchange_request, :create?
     if @exchange_request.save
-      redirect_to @exchange_request, notice: "Request posted. It stays visible for #{ExchangeRequest::EXPIRY.inspect}."
+      redirect_to @exchange_request, notice: t("flash.request_posted")
     else
       render :new, status: :unprocessable_content
     end
@@ -44,7 +44,7 @@ class ExchangeRequestsController < ApplicationController
   def update
     authorize @exchange_request, :update?
     if @exchange_request.update(request_params)
-      redirect_to @exchange_request, notice: "Request updated."
+      redirect_to @exchange_request, notice: t("flash.request_updated")
     else
       render :edit, status: :unprocessable_content
     end
@@ -53,7 +53,7 @@ class ExchangeRequestsController < ApplicationController
   def cancel
     authorize @exchange_request, :cancel?
     @exchange_request.cancel!
-    redirect_to mine_exchange_requests_path, notice: "Request cancelled."
+    redirect_to mine_exchange_requests_path, notice: t("flash.request_cancelled")
   end
 
   private
@@ -69,6 +69,6 @@ class ExchangeRequestsController < ApplicationController
   def require_ready_profile
     return if current_user.ready_to_transact?
 
-    redirect_to edit_profile_path, alert: "Please add your name, mobile number, city and date of birth before posting or answering requests."
+    redirect_to edit_profile_path, alert: t("flash.profile_incomplete")
   end
 end

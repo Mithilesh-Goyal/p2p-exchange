@@ -1,43 +1,42 @@
-<div class="page-head"><div><h1>Two-factor authentication</h1><p>A second step at sign-in keeps your account safe even if your password leaks.</p></div></div>
+<div class="page-head"><div><h1><%= t(".title") %></h1><p><%= t(".subtitle") %></p></div></div>
 <div class="form-card">
 <% if current_user.otp_enabled? %>
   <div class="card">
-    <p><span class="badge active">On</span> You will be asked for a code from your authenticator app every time you sign in.
-       Unused recovery codes: <b><%= current_user.otp_recovery_digests.size %></b>.</p>
+    <p><span class="badge active"><%= t(".on") %></span> <%= t(".is_on") %> <b><%= current_user.otp_recovery_digests.size %></b>.</p>
   </div>
   <div class="card">
-    <h2>New recovery codes</h2>
-    <p class="muted">This replaces all your old codes.</p>
+    <h2><%= t(".new_codes") %></h2>
+    <p class="muted"><%= t(".new_codes_hint") %></p>
     <%= form_with url: recovery_codes_two_factor_path, method: :post do %>
-      <%= label_tag :current_password, "Password" %>
+      <%= label_tag :current_password, t(".password") %>
       <%= password_field_tag :current_password, nil, autocomplete: "current-password", required: true %>
-      <div><%= submit_tag "Generate new codes", class: "secondary" %></div>
+      <div><%= submit_tag t(".generate"), class: "secondary" %></div>
     <% end %>
   </div>
   <div class="card">
-    <h2>Turn off</h2>
+    <h2><%= t(".turn_off") %></h2>
     <%= form_with url: two_factor_path, method: :delete do %>
-      <%= label_tag :current_password, "Password" %>
+      <%= label_tag :current_password, t(".password") %>
       <%= password_field_tag :current_password, nil, autocomplete: "current-password", required: true %>
-      <%= label_tag :code, "Code from your app" %>
+      <%= label_tag :code, t(".code_from_app") %>
       <%= text_field_tag :code, nil, autocomplete: "one-time-code", inputmode: "numeric", required: true %>
-      <div><%= submit_tag "Turn off two-factor", class: "danger" %></div>
+      <div><%= submit_tag t(".turn_off_button"), class: "danger" %></div>
     <% end %>
   </div>
 <% else %>
   <div class="card">
-    <p>Protect your account with a second step at sign-in.</p>
+    <p><%= t(".intro") %></p>
     <ol class="list-steps">
-      <li>Install an authenticator app (Google Authenticator, Authy, 1Password, ...).</li>
-      <li>Scan this QR code, or type the key by hand.</li>
-      <li>Enter the 6-digit code it shows.</li>
+      <li><%= t(".step1") %></li>
+      <li><%= t(".step2") %></li>
+      <li><%= t(".step3") %></li>
     </ol>
-    <div class="qr"><%= image_tag "data:image/svg+xml;base64,#{Base64.strict_encode64(@qr_svg)}", alt: "QR code for your authenticator app", width: 220, height: 220 %></div>
-    <p>Key: <code><%= @secret %></code></p>
+    <div class="qr"><%= image_tag "data:image/svg+xml;base64,#{Base64.strict_encode64(@qr_svg)}", alt: t(".qr_alt"), width: 220, height: 220 %></div>
+    <p><%= t(".key") %> <code><%= @secret %></code></p>
     <%= form_with url: two_factor_path, method: :post do %>
-      <%= label_tag :code, "6-digit code" %>
+      <%= label_tag :code, t(".six_digit") %>
       <%= text_field_tag :code, nil, autocomplete: "one-time-code", inputmode: "numeric", required: true %>
-      <div><%= submit_tag "Turn on two-factor" %></div>
+      <div><%= submit_tag t(".turn_on") %></div>
     <% end %>
   </div>
 <% end %>

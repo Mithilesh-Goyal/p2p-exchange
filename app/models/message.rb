@@ -20,8 +20,8 @@ class Message < ApplicationRecord
   private
 
   def sender_in_open_chat
-    errors.add(:base, "Only the two people in this exchange can chat.") unless offer&.participant?(sender)
-    errors.add(:base, "Chat is closed for this exchange.") unless offer&.chat_open?
+    errors.add(:base, :not_participant) unless offer&.participant?(sender)
+    errors.add(:base, :chat_closed) unless offer&.chat_open?
   end
 
   def broadcast_to_chat

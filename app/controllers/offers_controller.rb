@@ -12,7 +12,7 @@ class OffersController < ApplicationController
     @offer = request.offers.new(responder: current_user, message: params.dig(:offer, :message))
     authorize @offer
     if @offer.save
-      redirect_to offers_path, notice: "Offer sent. You will see the answer under Offers."
+      redirect_to offers_path, notice: t("flash.offer_sent")
     else
       redirect_to request, alert: @offer.errors.full_messages.to_sentence
     end
@@ -21,39 +21,39 @@ class OffersController < ApplicationController
   def accept
     authorize @offer
     @offer.accept!
-    redirect_to offers_path, notice: "Offer accepted. You can chat now. Phone numbers stay hidden until you both choose to share."
+    redirect_to offers_path, notice: t("flash.offer_accepted")
   rescue ActiveRecord::RecordInvalid
-    redirect_to offers_path, alert: "That offer can no longer be accepted."
+    redirect_to offers_path, alert: t("flash.offer_not_acceptable")
   end
 
   def decline
     authorize @offer
     @offer.decline!
-    redirect_to offers_path, notice: "Offer declined."
+    redirect_to offers_path, notice: t("flash.offer_declined")
   end
 
   def withdraw
     authorize @offer
     @offer.withdraw!
-    redirect_to offers_path, notice: "Offer withdrawn."
+    redirect_to offers_path, notice: t("flash.offer_withdrawn")
   end
 
   def complete
     authorize @offer
     @offer.confirm_done!(current_user)
-    redirect_to offers_path, notice: @offer.completed? ? "Marked complete by both of you." : "Saved. Waiting for the other person to confirm."
+    redirect_to offers_path, notice: @offer.completed? ? t("flash.exchange_complete") : t("flash.exchange_waiting")
   end
 
   def share_phone
     authorize @offer
     @offer.share_phone!(current_user)
-    redirect_back_or_to offers_path, notice: @offer.phones_visible? ? "Both of you agreed. Phone numbers are now visible." : "Saved. Your number is revealed only if the other person also agrees."
+    redirect_back_or_to offers_path, notice: @offer.phones_visible? ? t("flash.phones_visible") : t("flash.phone_share_saved")
   end
 
   def unshare_phone
     authorize @offer
     @offer.unshare_phone!(current_user)
-    redirect_back_or_to offers_path, notice: "You are no longer sharing your number."
+    redirect_back_or_to offers_path, notice: t("flash.phone_unshared")
   end
 
   private

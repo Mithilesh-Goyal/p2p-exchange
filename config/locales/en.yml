@@ -1,31 +1,359 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  common:
+    app_name: "P2P Exchange"
+    footer: "We only connect people. We never hold, process or verify money."
+    cancel: "Cancel"
+    edit: "Edit"
+    view: "View"
+    see_all: "See all"
+    not_set: "Not set"
+    a_member: "a member"
+    a_member_cap: "A member"
+    system: "system"
+  languages:
+    en: "English"
+    hi: "Hindi"
+    mr: "Marathi"
+    gu: "Gujarati"
+    bn: "Bengali"
+    ta: "Tamil"
+    te: "Telugu"
+    kn: "Kannada"
+    ml: "Malayalam"
+    pa: "Punjabi"
+    ur: "Urdu"
+    other: "Other"
+  switcher:
+    label: "Language"
+    en: "English"
+    hi: "हिन्दी"
+  nav:
+    home: "P2P Exchange home"
+    main: "Main"
+    account: "Account"
+    account_menu: "Account menu"
+    browse: "Browse"
+    my_requests: "My requests"
+    requests: "Requests"
+    offers: "Offers"
+    profile: "Profile"
+    my_profile: "My profile"
+    security: "Security"
+    admin: "Admin"
+    sign_in: "Sign in"
+    sign_out: "Sign out"
+    create_account: "Create account"
+    post_request: "Post a request"
+  enums:
+    exchange_request:
+      status:
+        open: "Open"
+        in_progress: "In progress"
+        completed: "Completed"
+        cancelled: "Cancelled"
+        expired: "Expired"
+    offer:
+      status:
+        pending: "Pending"
+        accepted: "Accepted"
+        declined: "Declined"
+        withdrawn: "Withdrawn"
+        completed: "Completed"
+        cancelled: "Cancelled"
+    user:
+      status:
+        active: "Active"
+        suspended: "Suspended"
+        banned: "Banned"
+      role:
+        member: "Member"
+        moderator: "Moderator"
+        admin: "Admin"
+  flash:
+    not_allowed: "You are not allowed to do that."
+    profile_incomplete: "Please add your name, mobile number, city and date of birth before posting or answering requests."
+    profile_updated: "Profile updated."
+    request_posted: "Request posted. It stays visible for 7 days."
+    request_updated: "Request updated."
+    request_cancelled: "Request cancelled."
+    offer_sent: "Offer sent. You will see the answer under Offers."
+    offer_accepted: "Offer accepted. You can chat now. Phone numbers stay hidden until you both choose to share."
+    offer_not_acceptable: "That offer can no longer be accepted."
+    offer_declined: "Offer declined."
+    offer_withdrawn: "Offer withdrawn."
+    exchange_complete: "Marked complete by both of you."
+    exchange_waiting: "Saved. Waiting for the other person to confirm."
+    phones_visible: "Both of you agreed. Phone numbers are now visible."
+    phone_share_saved: "Saved. Your number is revealed only if the other person also agrees."
+    phone_unshared: "You are no longer sharing your number."
+    two_factor_code_wrong: "That code did not match. Try the current code from your app."
+    two_factor_off: "Two-factor authentication is off."
+    two_factor_off_failed: "Wrong password or code. Two-factor authentication was not changed."
+    recovery_codes_failed: "Wrong password. Recovery codes were not changed."
+    sign_in_again: "Please sign in again."
+    signed_in: "Signed in."
+    too_many_codes: "Too many wrong codes. Please sign in again."
+    unknown_status: "Unknown status."
+    user_status_changed: "%{email} is now %{status}."
+  home:
+    index:
+      greeting: "Hi, %{name}"
+      greeting_fallback: "there"
+      greeting_sub: "Here is what is happening with your exchanges."
+      profile_callout_html: "<b>Finish your profile to start.</b> Add your name, mobile number, city and date of birth before posting or answering requests."
+      complete_profile: "Complete profile"
+      open_requests: "Your open requests"
+      offers_waiting: "Offers waiting for you"
+      newest: "Newest requests"
+      newest_in: "Newest requests in %{city}"
+      empty: "No open requests nearby right now."
+      post_first: "Post the first one"
+      hero_title: "Swap cash and transfers with people near you"
+      hero_text: "Some people need cash. Others need money in their bank account. We introduce them to each other, and every exchange happens in person, directly between the two of you."
+      how_title: "How it works"
+      step1_title: "Create a profile"
+      step1_text: "Add your name, city and mobile number. You must be 18 or older."
+      step2_title: "Post or answer a request"
+      step2_text: "Say how much you need and in what form, or offer to help someone nearby."
+      step3_title: "Chat and agree"
+      step3_text: "Use the private chat to settle where and when. Phone numbers stay hidden until you both choose to share."
+      step4_title: "Meet in a public place"
+      step4_text: "Swap in person and check your own banking app before handing over cash."
+      trust1_html: "<b>We never touch your money.</b> No payments, wallets or escrow here."
+      trust2_html: "<b>Your number stays private</b> until you and your match both agree to share it."
+      trust3_html: "<b>Two-factor sign-in</b> is available to protect your account."
+  exchange_requests:
+    card:
+      needs_cash: "Needs cash"
+      needs_transfer: "Needs transfer"
+      meta: "%{name} · %{posted} ago · expires in %{expires}"
+    index:
+      title: "Browse requests"
+      intro: "Open requests from other people. Send an offer if you can help. Money is never handled here: you meet and settle directly."
+      type: "Type"
+      any: "Any"
+      need_cash_option: "Needs cash (you would give cash)"
+      need_transfer_option: "Needs transfer (you would send a transfer)"
+      city: "City"
+      any_city: "Any city"
+      min: "Min ₹"
+      max: "Max ₹"
+      filter: "Filter"
+      empty: "No open requests match. Try a different city or post your own."
+    mine:
+      title: "My requests"
+      subtitle: "Everything you have posted, and how it is going."
+      empty: "You have not posted anything yet."
+      post_first: "Post your first request"
+      offers_count:
+        one: "%{count} offer"
+        other: "%{count} offers"
+      open: "Open"
+      cancel: "Cancel"
+      cancel_confirm: "Cancel this request?"
+    show:
+      back: "Back to requests"
+      needs_cash: "Needs cash"
+      needs_transfer: "Needs a transfer"
+      title_cash: "%{amount} · needs cash"
+      title_transfer: "%{amount} · needs a transfer"
+      posted_by_html: "Posted by <b>%{name}</b>"
+      expires_in_html: "Expires in <b>%{time}</b>"
+      yours: "This is your request"
+      see_offers: "See offers"
+      offer_sent: "Offer sent"
+      status: "Status:"
+      help_title: "Can you help?"
+      help_hint: "Send a short offer. Your phone number stays hidden until you both agree to share."
+      message_label: "Message (optional)"
+      message_placeholder: "When and where can you meet?"
+      send_offer: "Send offer to help"
+      closed: "This request is no longer open."
+      matches_title: "Possible matches nearby"
+      matches_hint: "Opposite need, same city, similar amount."
+    form:
+      what_need: "What do you need?"
+      need_cash: "I need cash"
+      need_cash_hint: "I will send an online transfer"
+      need_transfer: "I need money in my bank account"
+      need_transfer_hint: "I will give cash"
+      amount: "Amount in ₹ (%{min}–%{max})"
+      city: "City"
+      area: "Area (optional, public)"
+      note: "Note (optional, max 300 characters)"
+      post: "Post request"
+      save: "Save changes"
+    new:
+      title: "Post a request"
+      safety: "Anyone signed in can see the amount, city, area and your first name. Your phone number stays hidden. It is shown only if you and the other person both choose to share it after an offer is accepted. Meet in a public place, and check your own banking app before handing over cash."
+    edit:
+      title: "Edit request"
+  exchange_request:
+    description:
+      need_cash: "Needs cash, will send an online transfer"
+      need_transfer: "Needs an online transfer, will give cash"
+  offers:
+    index:
+      title: "Offers"
+      subtitle: "Offers people made on your requests, and the offers you sent."
+      received: "Received"
+      sent: "Sent"
+      empty_received: "No offers on your requests yet."
+      empty_sent: "You have not sent any offers."
+      browse: "Browse requests"
+      offered_html: "offered to help with your %{amount} request"
+      your_offer_on: "Your offer on"
+      accept: "Accept"
+      decline: "Decline"
+      withdraw: "Withdraw"
+      withdraw_confirm: "Withdraw this offer?"
+    contact:
+      hidden: "Phone numbers are hidden. Chat first, and share yours only if you are comfortable."
+      you_shared: "You offered to share your number. It is revealed when %{name} agrees too."
+      they: "they"
+      visible_note: "Meet in a public place. Check your own banking app before handing over cash."
+      share: "Share my number"
+      stop: "Stop sharing"
+    actions:
+      chat: "Chat"
+      complete: "We completed the exchange"
+      waiting: "You confirmed. Waiting for the other person."
+  messages:
+    index:
+      back: "Offers"
+      chat_with: "Chat with %{name}"
+      your_match: "your match"
+      safety: "Keep it about the meeting: where, when, how much. Meet in a public place. Check your own banking app before handing over cash. Never share OTPs, PINs or passwords."
+      placeholder: "Write a message"
+      send: "Send"
+      closed: "This chat is closed. You can still read the history."
+  profiles:
+    show:
+      title: "My profile"
+      name: "Name"
+      email: "Email"
+      mobile: "Mobile"
+      city: "City"
+      languages: "Languages"
+      dob: "Date of birth"
+      edit: "Edit profile"
+      security: "Security"
+    edit:
+      title: "Edit profile"
+      subtitle: "This is shown to people you trade with. Your number stays hidden until you choose to share it."
+      full_name: "Full name"
+      mobile: "Mobile number (+91…)"
+      city: "City"
+      languages: "Languages you speak"
+      languages_hint: "Pick as many as you like. People you trade with can see them."
+      dob: "Date of birth (must be 18+)"
+      save: "Save"
+  admin:
+    dashboard:
+      show:
+        title: "Admin"
+        subtitle: "Overview of accounts and recent activity."
+        manage_users: "Manage users"
+        users: "Users"
+        suspended: "Suspended or banned"
+        recent: "Recent audit entries"
+        when: "When"
+        record: "Record"
+        action: "Action"
+        by: "By"
+    users:
+      index:
+        back: "Dashboard"
+        title: "Users"
+        search: "Search by email"
+        all_statuses: "All statuses"
+        filter: "Filter"
+        email: "Email"
+        name: "Name"
+        role: "Role"
+        status: "Status"
+        joined: "Joined"
+        confirm_status: "%{status} %{email}?"
+  two_factors:
+    show:
+      title: "Two-factor authentication"
+      subtitle: "A second step at sign-in keeps your account safe even if your password leaks."
+      on: "On"
+      is_on: "You will be asked for a code from your authenticator app every time you sign in. Unused recovery codes:"
+      new_codes: "New recovery codes"
+      new_codes_hint: "This replaces all your old codes."
+      password: "Password"
+      generate: "Generate new codes"
+      turn_off: "Turn off"
+      code_from_app: "Code from your app"
+      turn_off_button: "Turn off two-factor"
+      intro: "Protect your account with a second step at sign-in."
+      step1: "Install an authenticator app (Google Authenticator, Authy, 1Password, ...)."
+      step2: "Scan this QR code, or type the key by hand."
+      step3: "Enter the 6-digit code it shows."
+      qr_alt: "QR code for your authenticator app"
+      key: "Key:"
+      six_digit: "6-digit code"
+      turn_on: "Turn on two-factor"
+    recovery_codes:
+      title: "Save your recovery codes"
+      body_html: "Each code works once if you lose your phone. <b>They are shown only now.</b> Store them somewhere safe."
+      done: "Done"
+  users:
+    otp_challenges:
+      new:
+        title: "Two-factor check"
+        hint: "Enter the 6-digit code from your authenticator app, or one of your recovery codes."
+        code: "Code"
+        verify: "Verify"
+        start_over: "Start over"
+  chat:
+    date: "%d %b, %H:%M"
+  activerecord:
+    attributes:
+      profile:
+        full_name: "Full name"
+        city: "City"
+        date_of_birth: "Date of birth"
+        languages: "Languages"
+      exchange_request:
+        amount_inr: "Amount"
+        city: "City"
+        area: "Area"
+        note: "Note"
+        direction: "Type"
+      user:
+        phone: "Mobile number"
+        email: "Email"
+        password: "Password"
+      message:
+        body: "Message"
+    errors:
+      models:
+        user:
+          attributes:
+            phone:
+              invalid_indian_mobile: "must be an Indian mobile number like +919876543210"
+        profile:
+          attributes:
+            languages:
+              unknown: "include an unknown language"
+            date_of_birth:
+              too_young: "must make you at least %{age} years old"
+        exchange_request:
+          attributes:
+            base:
+              too_many_open: "You can have at most %{max} open requests. Cancel one first."
+        offer:
+          attributes:
+            responder_id:
+              taken: "already sent an offer for this request"
+            base:
+              request_unavailable: "This request is not available any more."
+              own_request: "You cannot send an offer to your own request."
+              too_many_pending: "You have %{max} offers waiting for an answer. Wait for replies or withdraw one."
+        message:
+          attributes:
+            base:
+              not_participant: "Only the two people in this exchange can chat."
+              chat_closed: "Chat is closed for this exchange."

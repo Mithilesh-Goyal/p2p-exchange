@@ -10,7 +10,7 @@ class Offer < ApplicationRecord
   enum :status, { pending: 0, accepted: 1, declined: 2, withdrawn: 3, completed: 4, cancelled: 5 }
 
   validates :message, length: { maximum: 300 }
-  validates :responder_id, uniqueness: { scope: :exchange_request_id, message: "already sent an offer for this request" }
+  validates :responder_id, uniqueness: { scope: :exchange_request_id, message: :taken }
   validate :can_be_offered, on: :create
 
   def requester
@@ -96,11 +96,11 @@ class Offer < ApplicationRecord
   private
 
   def can_be_offered
-    return errors.add(:base, "This request is not available any more.") unless exchange_request&.available?
+    return errors.add(:base, :request_unavailable) unless exchange_request&.available?
 
-    errors.add(:base, "You cannot send an offer to your own request.") if responder_id == exchange_request.user_id
+    errors.add(:base, :own_request) if responder_id == exchange_request.user_id
     return unless responder && responder.sent_offers.pending.count >= MAX_PENDING_PER_USER
 
-    errors.add(:base, "You have #{MAX_PENDING_PER_USER} offers waiting for an answer. Wait for replies or withdraw one.")
+    errors.add(:base, :too_many_pending, max: MAX_PENDING_PER_USER)
   end
 end

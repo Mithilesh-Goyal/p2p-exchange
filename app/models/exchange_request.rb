@@ -31,7 +31,7 @@ class ExchangeRequest < ApplicationRecord
 
   # Who gives what, in plain words.
   def description
-    need_cash? ? "Needs cash, will send an online transfer" : "Needs an online transfer, will give cash"
+    I18n.t("exchange_request.description.#{direction}")
   end
 
   def available?
@@ -67,6 +67,6 @@ class ExchangeRequest < ApplicationRecord
   def open_request_limit
     return unless user && user.exchange_requests.available.count >= MAX_OPEN_PER_USER
 
-    errors.add(:base, "You can have at most #{MAX_OPEN_PER_USER} open requests. Cancel one first.")
+    errors.add(:base, :too_many_open, max: MAX_OPEN_PER_USER)
   end
 end

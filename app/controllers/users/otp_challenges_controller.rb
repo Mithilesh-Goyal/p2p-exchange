@@ -26,7 +26,7 @@ module Users
       return if @user
 
       session.delete(:otp_pending)
-      redirect_to new_user_session_path, alert: "Please sign in again."
+      redirect_to new_user_session_path, alert: t("flash.sign_in_again")
     end
 
     def finish_sign_in
@@ -38,7 +38,7 @@ module Users
 
       sign_in(:user, @user)
       remember_me(@user) if remember
-      redirect_to after_sign_in_path_for(@user), notice: "Signed in."
+      redirect_to after_sign_in_path_for(@user), notice: t("flash.signed_in")
     end
 
     def register_failure
@@ -47,7 +47,7 @@ module Users
       pending["attempts"] = pending["attempts"].to_i + 1
       if pending["attempts"] >= MAX_ATTEMPTS || @user.access_locked?
         session.delete(:otp_pending)
-        return redirect_to new_user_session_path, alert: "Too many wrong codes. Please sign in again."
+        return redirect_to new_user_session_path, alert: t("flash.too_many_codes")
       end
 
       flash.now[:alert] = "That code is not valid."

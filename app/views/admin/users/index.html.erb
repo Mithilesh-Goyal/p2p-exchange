@@ -1,27 +1,27 @@
-<%= link_to admin_root_path, class: "back-link" do %><%= icon :arrow, size: 16 %>Dashboard<% end %>
-<div class="page-head"><div><h1>Users</h1></div></div>
+<%= link_to admin_root_path, class: "back-link" do %><%= icon :arrow, size: 16 %><%= t(".back") %><% end %>
+<div class="page-head"><div><h1><%= t(".title") %></h1></div></div>
 <%= form_with url: admin_users_path, method: :get, class: "toolbar" do %>
-  <%= search_field_tag :q, params[:q], placeholder: "Search by email" %>
-  <%= select_tag :status, options_for_select(User.statuses.keys, params[:status]), include_blank: "All statuses" %>
-  <%= submit_tag "Filter" %>
+  <%= search_field_tag :q, params[:q], placeholder: t(".search") %>
+  <%= select_tag :status, options_for_select(User.statuses.keys.map { |s| [t("enums.user.status.#{s}"), s] }, params[:status]), include_blank: t(".all_statuses") %>
+  <%= submit_tag t(".filter") %>
 <% end %>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Email</th><th>Name</th><th>Role</th><th>Status</th><th>Joined</th><th></th></tr></thead>
+    <thead><tr><th><%= t(".email") %></th><th><%= t(".name") %></th><th><%= t(".role") %></th><th><%= t(".status") %></th><th><%= t(".joined") %></th><th></th></tr></thead>
     <tbody>
       <% @users.each do |u| %>
         <tr>
           <td><%= u.email %></td>
           <td><%= u.profile&.full_name %></td>
-          <td><span class="chip"><%= u.role %></span></td>
-          <td><span class="badge <%= u.status %>"><%= u.status %></span></td>
-          <td><%= u.created_at.to_date.to_fs(:long) %></td>
+          <td><span class="chip"><%= enum_text(u, :role) %></span></td>
+          <td><span class="badge <%= u.status %>"><%= enum_text(u, :status) %></span></td>
+          <td><%= l(u.created_at.to_date, format: :long) %></td>
           <td class="row-actions">
             <% if policy(u).update? %>
               <% (User.statuses.keys - [u.status]).each do |s| %>
-                <%= button_to s.capitalize, admin_user_path(u, status: s, q: params[:q]), method: :patch,
+                <%= button_to t("enums.user.status.#{s}"), admin_user_path(u, status: s, q: params[:q]), method: :patch,
                       class: "small-btn #{'danger' if s == 'banned'} #{'secondary' if s == 'active'}",
-                      form: { data: { turbo_confirm: ("#{s.capitalize} #{u.email}?" unless s == "active") } } %>
+                      form: { data: { turbo_confirm: (t(".confirm_status", status: t("enums.user.status.#{s}"), email: u.email) unless s == "active") } } %>
               <% end %>
             <% end %>
           </td>
