@@ -1,0 +1,16 @@
+<h1>Browse requests</h1>
+<p class="muted">Open requests from other people. Send an offer if you can help. Money is never handled here: you meet and settle directly.</p>
+<%= form_with url: exchange_requests_path, method: :get do %>
+  <%= select_tag :direction, options_for_select([["Needs cash (you would give cash)", "need_cash"], ["Needs transfer (you would send a transfer)", "need_transfer"]], params[:direction]), include_blank: "Any" %>
+  <%= text_field_tag :city, params[:city], placeholder: "City" %>
+  <%= number_field_tag :min, params[:min], placeholder: "Min ₹", min: 0 %>
+  <%= number_field_tag :max, params[:max], placeholder: "Max ₹", min: 0 %>
+  <%= submit_tag "Filter" %>
+<% end %>
+<%= link_to "Post a request", new_exchange_request_path, class: "btn" %>
+<% if @exchange_requests.empty? %>
+  <div class="card"><p class="muted">No open requests match. Try a different city or post your own.</p></div>
+<% end %>
+<% @exchange_requests.each do |er| %>
+  <%= render "card", er: er %>
+<% end %>

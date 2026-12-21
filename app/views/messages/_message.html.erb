@@ -1,0 +1,4 @@
+<div class="msg" data-sender-id="<%= message.sender_id %>" id="message_<%= message.id %>">
+  <div class="msg-body"><%= message.body %></div>
+  <div class="msg-meta"><%= message.sender.profile&.full_name.to_s.split.first %> · <%= message.created_at.strftime("%d %b, %H:%M") %></div>
+</div>
